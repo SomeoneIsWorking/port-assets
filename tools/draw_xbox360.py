@@ -72,7 +72,7 @@ def face(letter: str) -> str:
 # say which of the four a prompt means. An earlier version of this set drew a
 # single `R` and distinguished bumper from trigger by INVERTING the fill; at
 # 18x18 that is not a cue a player can act on, and the report that killed it
-# was "the button says R but is it RB or RT?".
+# asked whether R meant RB or RT.
 # The SHAPE differs too, and not only the letters: a bumper is the flat bar
 # across the top of the pad, a trigger is the paddle underneath it, and at very
 # small sizes the silhouette is what survives when the two letters have blurred

@@ -50,8 +50,8 @@ with a point filter so the pixels are the pixels.
   vanishes into a dark background while reading perfectly on a light one.
 - **Name the thing, do not recolour it.** `LB` and `RB` and `LT` and `RT` all
   say so in two letters. An earlier set drew a single `R` and distinguished
-  bumper from trigger by *inverting the fill*; the report that killed it was
-  "the button says R but is it RB or RT?". Inverted colour is not a cue a
+  bumper from trigger by *inverting the fill*; the report that killed it
+  asked whether R meant RB or RT. Inverted colour is not a cue a
   player can act on.
 - **Give the same family different silhouettes as well.** A bumper is the flat
   bar across the top of the pad; a trigger is the paddle underneath. When two
