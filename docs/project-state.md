@@ -31,7 +31,10 @@ committed SVGs.
 ### S002 — Controller prompts
 
 Evidence: the Xbox 360-style set covers the documented controls and tests reject duplicate direction
-rasters and manifest/file drift at target size.
+rasters and manifest/file drift at target size. On 2026-12-15 (Fedora desktop) the user judged the
+stroke-lettered prompts drawn for sms-pc-port better than this set's filled letters, whose shoulder
+labels had malformed shapes; the face buttons, shoulders and stick caps were redrawn in that style
+(`tools/sheet.py gamepad-xbox360 --size 64`).
 
 ### S003 — Keyboard keycaps
 

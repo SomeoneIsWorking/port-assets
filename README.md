@@ -45,9 +45,12 @@ Every one of these was learned by rasterising something that looked fine at
 accepting a glyph** — over a light, a dark and a mid-tone background, zoomed
 with a point filter so the pixels are the pixels.
 
-- **Light fill, dark outline.** On a dark HUD panel the fill carries the shape;
-  on a bright scene the outline does. A mark drawn in the outline's own colour
-  vanishes into a dark background while reading perfectly on a light one.
+- **Fill and outline in opposite tones.** A face button is a coloured disc in a
+  dark rim; a shoulder or stick is a dark body in a light rim. Whatever the
+  background, one of the two carries the shape. A mark drawn in the outline's
+  own colour vanishes into a background of that tone.
+- **Letters are round-capped strokes** (`lettering()` in the author script): one
+  weight in every letter, and clean ends when rasterised small.
 - **Name the thing, do not recolour it.** `LB` and `RB` and `LT` and `RT` all
   say so in two letters. An earlier set drew a single `R` and distinguished
   bumper from trigger by *inverting the fill*; the report that killed it
