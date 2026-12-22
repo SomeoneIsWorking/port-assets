@@ -72,9 +72,62 @@ def gamepad_body() -> str:
         'stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (LIGHT, INK))
 
 
+def gamepad_picture() -> str:
+    """An Xbox controller in colour, tilted, as a cartoon drawing: for a menu
+    picture of the controller, not for a label (it needs about 64 pixels)."""
+    shell, shade, line = "#E9EBEE", "#A9AEB8", 'stroke="%s" stroke-width="1.6"' % INK
+    face = []
+    for x, y, colour, dark in ((54, 32.6, "#6CC644", "#3F7F25"),
+                               (59.4, 27.2, "#E0463C", "#8E241D"),
+                               (48.6, 27.2, "#3F86D8", "#21528C"),
+                               (54, 21.8, "#F4C430", "#A67C10")):
+        face.append('<circle cx="%s" cy="%s" r="3.1" fill="%s" stroke="%s" '
+                    'stroke-width="1.2"/>' % (x, round(y + 0.9, 1), dark, INK))
+        face.append('<circle cx="%s" cy="%s" r="2.5" fill="%s"/>' % (x, y, colour))
+
+    def stick(x: float, y: float) -> list[str]:
+        return ['<circle cx="%s" cy="%s" r="7" fill="%s" %s/>' % (x, y, shade, line),
+                '<circle cx="%s" cy="%s" r="4.9" fill="#4A4E57" %s/>' % (x, y - 0.8, line),
+                '<circle cx="%s" cy="%s" r="2.9" fill="#7C828E"/>' % (x, y - 1.4)]
+
+    return svg(
+        '<g transform="translate(37.6 38.4) rotate(12) scale(0.94) translate(-36 -36)">',
+        # shoulders, behind the shell
+        '<path d="M12 21 Q13 14.5 20 14 Q26 14 27.5 20 Z" fill="#4A4E57" %s '
+        'stroke-linejoin="round"/>' % line,
+        '<path d="M60 21 Q59 14.5 52 14 Q46 14 44.5 20 Z" fill="#4A4E57" %s '
+        'stroke-linejoin="round"/>' % line,
+        # the shell, then the shaded lower side of the grips and middle
+        '<path d="M19 17.5 C11 17.5 8 23 6 32 L2.6 49 C1.4 57 5 62 11 60.6 '
+        'Q15 59.6 18 55 L23 48.6 Q25.4 46 29 46 H43 Q46.6 46 49 48.6 L54 55 '
+        'Q57 59.6 61 60.6 C67 62 70.6 57 69.4 49 L66 32 C64 23 61 17.5 53 17.5 '
+        'C48 17.5 46 19.5 42 19.5 H30 C26 19.5 24 17.5 19 17.5 Z" fill="%s" '
+        'stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % (shell, INK),
+        '<path d="M4 50 C3.2 56.4 6 60 10.8 59 Q14 58.2 17 54 L22 47.6 '
+        'Q24.6 44.8 29 44.8 H43 Q47.4 44.8 50 47.6 L55 54 Q58 58.2 61.2 59 '
+        'C66 60 68.8 56.4 68 50 Q65 55.4 61 54 Q58 52.8 55 48.4 L52.4 44.8 '
+        'Q49.6 41.4 44 41.4 H28 Q22.4 41.4 19.6 44.8 L17 48.4 Q14 52.8 11 54 '
+        'Q7 55.4 4 50 Z" fill="%s"/>' % shade,
+        *stick(18.6, 28),
+        *stick(43.6, 39.4),
+        # d-pad
+        '<circle cx="27.8" cy="39" r="6.6" fill="%s" %s/>' % (shade, line),
+        '<path d="M26 34.4 h3.6 v2.8 h2.8 v3.6 h-2.8 v2.8 h-3.6 v-2.8 h-2.8 '
+        'v-3.6 h2.8 z" fill="#4A4E57" stroke="%s" stroke-width="0.9" '
+        'stroke-linejoin="round"/>' % INK,
+        *face,
+        # Back, Guide, Start
+        '<circle cx="35.4" cy="27.6" r="3.9" fill="#C9CDD4" %s/>' % line,
+        '<circle cx="35.4" cy="27.6" r="1.7" fill="#6CC644"/>',
+        '<rect x="27.6" y="26.6" width="2.8" height="2" rx="1" fill="%s"/>' % INK,
+        '<rect x="40.2" y="26.6" width="2.8" height="2" rx="1" fill="%s"/>' % INK,
+        '</g>')
+
+
 def build() -> dict[str, str]:
     return {"keyboard": keyboard(), "gamepad": gamepad(),
-            "gamepad_body": gamepad_body()}
+            "gamepad_body": gamepad_body(),
+            "gamepad_picture": gamepad_picture()}
 
 
 def main() -> int:
