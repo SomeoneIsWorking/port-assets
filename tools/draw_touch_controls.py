@@ -69,6 +69,36 @@ ACTIONS = {
               '<path d="M36 23v25M24 35h24" fill="none"/>',
     "power4": '<path d="m36 5 8 21 22 10-22 9-8 22-9-22L5 36l22-10Z"/>'
               '<path d="m15 14 7 7m28 30 7 7m-42 0 7-7m28-30 7-7" fill="none"/>',
+    # What a game's own prompts name when a finger is the input.
+    "sword": '<path d="M57 9 61 13 59 25 34 50 22 38 47 13Z"/>'
+             '<path d="m14 34 24 24-5 5-7-7-11 9-7-7 9-11-8-8Z"/>',
+    "shield": '<path d="M36 8q12 6 24 6v20q0 20-24 30Q12 54 12 34V14q12 0 24-6Z"/>'
+              '<path d="M36 19v34M23 32h26" fill="none"/>',
+    "target": '<path d="M36 12a24 24 0 1 0 .01 0ZM36 23a13 13 0 1 1-.01 0Z" fill-rule="evenodd"/>'
+              '<path d="M31 5h10v14H31ZM31 53h10v14H31ZM5 31h14v10H5ZM53 31h14v10H53Z"/>'
+              '<circle cx="36" cy="36" r="4"/>',
+    "map": '<path d="m9 18 17-7 20 7 17-7v43l-17 7-20-7-17 7Z"/>'
+           '<path d="M26 12v41M46 19v41" fill="none"/>',
+    "bag": '<path d="M25 22v-4q0-9 11-9t11 9v4" fill="none" stroke-width="12"/>'
+           '<path d="M25 22v-4q0-9 11-9t11 9v4" fill="none" stroke="#F2F7FA" stroke-width="5"/>'
+           '<path d="M17 22h38q6 6 6 18v15q0 7-7 7H18q-7 0-7-7V40q0-12 6-18Z"/>'
+           '<path d="M12 42h48M30 38h12v11H30Z"/>',
+    "back": '<path d="M32 12v12h10q19 0 19 17T42 58H24V46h17q7 0 7-5t-7-5h-9v12L9 30Z"/>',
+    "confirm": '<path d="m11 38 9-10 11 11 22-26 10 9-32 38Z"/>',
+    "skip": '<path d="M11 16 35 36 11 56Z"/><path d="M32 16 53 36 32 56Z"/>'
+            '<path d="M53 15h9v42h-9Z"/>',
+    # A fingertip on the screen: the pressing hand with the ring it makes.
+    "tap": '<path d="M16 25a19 19 0 0 1 38 0" fill="none" stroke-width="12"/>'
+           '<path d="M16 25a19 19 0 0 1 38 0" fill="none" stroke="#F2F7FA" stroke-width="5"/>'
+           '<path d="M29 44V24a6 6 0 0 1 12 0v13l14 4q7 2 6 9l-3 15H33L18 50q-4-5 1-9 4-3 10 3Z"/>',
+    "options": '<path d="M31 7h10l2 8 6 3 8-3 6 9-6 6v7l6 6-6 9-8-3-6 3-2 8H31l-2-8-6-3-8 3-6-9 6-6v-7'
+               'l-6-6 6-9 8 3 6-3ZM36 26a10 10 0 1 0 .01 0Z" fill-rule="evenodd"/>',
+    "view": '<path d="M6 36q14-20 30-20t30 20Q52 56 36 56T6 36Z"/>'
+            '<circle cx="36" cy="36" r="11" fill="#101820" stroke="none"/>'
+            '<circle cx="40" cy="32" r="3.5" stroke="none"/>',
+    # A thumb's stick, drawn without a letter: a knob between four ways.
+    "stick": '<circle cx="36" cy="36" r="15"/>'
+             '<path d="M36 5 46 16H26ZM36 67 26 56H46ZM5 36 16 26V46ZM67 36 56 46V26Z"/>',
 }
 
 
@@ -149,7 +179,7 @@ def main() -> int:
 
     (OUT / "set.json").write_text(json.dumps({
         "name": "touch-controls",
-        "description": "Generic touch direction buttons, action silhouettes and controller marks",
+        "description": "Generic touch direction buttons, action silhouettes, menu marks and controller marks",
         "authored_by": "tools/draw_touch_controls.py",
         "glyphs": sorted(glyphs),
     }, indent=2) + "\n", encoding="ascii")

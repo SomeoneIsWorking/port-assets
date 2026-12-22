@@ -1,10 +1,13 @@
 {
   "name": "touch-controls",
-  "description": "Generic touch direction buttons, action silhouettes and controller marks",
+  "description": "Generic touch direction buttons, action silhouettes, menu marks and controller marks",
   "authored_by": "tools/draw_touch_controls.py",
   "glyphs": [
     "attack",
+    "back",
+    "bag",
     "camera",
+    "confirm",
     "direction_down",
     "direction_left",
     "direction_right",
@@ -14,6 +17,8 @@
     "face_square",
     "face_triangle",
     "jump",
+    "map",
+    "options",
     "pause",
     "power1",
     "power2",
@@ -22,13 +27,20 @@
     "powers",
     "roll",
     "select",
+    "shield",
     "shoulder_l1",
     "shoulder_l2",
     "shoulder_r1",
     "shoulder_r2",
+    "skip",
     "smash",
     "start",
+    "stick",
+    "sword",
+    "tap",
+    "target",
     "turbo",
-    "use"
+    "use",
+    "view"
   ]
 }
