@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 432" width="600" height="432">
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D929B"/><stop offset="0.28" stop-color="#6A6E77"/><stop offset="0.62" stop-color="#484B53"/><stop offset="1" stop-color="#2B2D33"/></linearGradient>
+    <radialGradient id="shoulder" ><stop offset="0" stop-color="#D5DAE2" stop-opacity="0.5"/><stop offset="0.5" stop-color="#AEB4BE" stop-opacity="0.16"/><stop offset="1" stop-color="#8D929B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="palm" ><stop offset="0" stop-color="#0C0D10" stop-opacity="0.55"/><stop offset="1" stop-color="#0C0D10" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D626B"/><stop offset="0.35" stop-color="#2C2E34"/><stop offset="1" stop-color="#131418"/></linearGradient>
+    <linearGradient id="trigger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B8089"/><stop offset="0.4" stop-color="#474A52"/><stop offset="1" stop-color="#1D1F24"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.08"/></linearGradient>
+    <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23252A"/><stop offset="0.55" stop-color="#4A4D55"/><stop offset="1" stop-color="#8B9099"/></linearGradient>
+    <linearGradient id="pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090B"/><stop offset="1" stop-color="#24262B"/></linearGradient>
+    <radialGradient id="cap" cy="0.62"><stop offset="0" stop-color="#2A2C31"/><stop offset="0.62" stop-color="#3B3E45"/><stop offset="1" stop-color="#5B5F68"/></radialGradient>
+    <linearGradient id="capedge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E939C"/><stop offset="0.5" stop-color="#3A3D44"/><stop offset="1" stop-color="#191A1E"/></linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5E67"/><stop offset="0.45" stop-color="#2E3036"/><stop offset="1" stop-color="#17181C"/></linearGradient>
+    <radialGradient id="button" cy="0.32"><stop offset="0" stop-color="#3A3D44"/><stop offset="0.7" stop-color="#1B1C20"/><stop offset="1" stop-color="#0B0C0E"/></radialGradient>
+    <radialGradient id="guide" cy="0.35"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#E3E7EC"/><stop offset="1" stop-color="#A7ADB7"/></radialGradient>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="0.45" stop-color="#FFB21E"/><stop offset="1" stop-color="#F07A00"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <g filter="url(#glow)" fill="#FFB21E" stroke="#FFB21E" stroke-width="9" stroke-linejoin="round" opacity="0.95">
+  <circle cx="375.03" cy="230.96" r="48.31" />
+  </g>
+  <circle cx="375.03" cy="230.96" r="48.31" fill="url(#dish)"/>
+  <circle cx="375.03" cy="230.96" r="44.29" fill="url(#pit)"/>
+  <circle cx="375.03" cy="245.6" r="34.77" fill="#000000" opacity="0.55"/>
+  <circle cx="375.03" cy="240.84" r="32.94" fill="url(#lit)" stroke="#0B0C0E" stroke-width="1.4"/>
+  <circle cx="375.03" cy="240.84" r="25.99" fill="url(#cap)"/>
+  <circle cx="375.03" cy="240.84" r="20.5" fill="none" stroke="#6D727B" stroke-width="1" opacity="0.55"/>
+  <path transform="translate(375.03 298.3) rotate(180) scale(3.66)" d="M0 -3.2 L4.6 2.2 H-4.6 Z" fill="url(#lit)" stroke="#101114" stroke-width="0.6" stroke-linejoin="round"/>
+</svg>

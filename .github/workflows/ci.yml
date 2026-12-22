@@ -30,6 +30,7 @@ jobs:
       - name: Run authoring and target-size checks
         run: |
           python tools/draw_devices.py --check
+          python tools/draw_gamepad_picture.py --check
           python tools/draw_keyboard.py --check
           python tools/draw_touch_controls.py --check
           python tools/draw_xbox360.py --check

@@ -29,7 +29,12 @@ import port_assets                                              # noqa: E402
 
 SMALLEST = 18          # xmen2's font-atlas cell; the tightest consumer so far
 MIN_INK = 0.04         # fraction of the cell that must be opaque
-FONT_INDEPENDENT_SETS = {"gamepad-xbox360", "touch-controls"}
+FONT_INDEPENDENT_SETS = {"gamepad-picture", "gamepad-xbox360", "touch-controls"}
+
+# Layers laid over a picture, which are never a cell of their own: they are
+# checked at the smallest width the picture is drawn at, for some ink each.
+LAYER_SETS = {"gamepad-picture": 240}
+MIN_LAYER_INK = 0.002
 
 # Sets of glyphs that a player must be able to TELL APART. Membership is
 # spelled out rather than derived from the names, so adding a family is a
@@ -44,6 +49,13 @@ FAMILIES = {
          "ls_vertical"],
         ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal",
          "rs_vertical"],
+    ],
+    "gamepad-picture": [
+        ["dpad_up", "dpad_down", "dpad_left", "dpad_right"],
+        ["ls", "ls_up", "ls_down", "ls_left", "ls_right"],
+        ["rs", "rs_up", "rs_down", "rs_left", "rs_right"],
+        ["lb", "rb", "lt", "rt", "face_a", "face_b", "face_x", "face_y",
+         "back", "start"],
     ],
     "touch-controls": [
         ["direction_up", "direction_down", "direction_left", "direction_right"],
@@ -136,16 +148,18 @@ def main() -> int:
     for set_name, paths in resolved.items():
         with tempfile.TemporaryDirectory(prefix="port-assets-test-",
                                          dir=SCRATCH) as tmp:
-            raster = cells(paths, SMALLEST, Path(tmp), rasterizer)
+            size = LAYER_SETS.get(set_name, SMALLEST)
+            raster = cells(paths, size, Path(tmp), rasterizer)
+        least = MIN_LAYER_INK if set_name in LAYER_SETS else MIN_INK
 
         for name, px in raster.items():
             checked += 1
             opaque = sum(1 for i in range(0, len(px), 4) if px[i + 3] > 32)
-            frac = opaque / float(SMALLEST * SMALLEST)
-            if frac < MIN_INK:
+            frac = opaque / float(size * size)
+            if frac < least:
                 failures.append(
                     "%s/%s is %.1f%% ink at %dpx -- it would publish as a "
-                    "blank prompt" % (set_name, name, frac * 100, SMALLEST))
+                    "blank prompt" % (set_name, name, frac * 100, size))
 
         for family in FAMILIES.get(set_name, []):
             absent = [g for g in family if g not in raster]

@@ -1,0 +1,32 @@
+{
+  "name": "gamepad-picture",
+  "description": "A controller from the front, shaded, and a layer per button that shows it lit; one viewBox",
+  "authored_by": "tools/draw_gamepad_picture.py",
+  "glyphs": [
+    "back",
+    "dpad_down",
+    "dpad_left",
+    "dpad_right",
+    "dpad_up",
+    "face_a",
+    "face_b",
+    "face_x",
+    "face_y",
+    "gamepad",
+    "lb",
+    "ls",
+    "ls_down",
+    "ls_left",
+    "ls_right",
+    "ls_up",
+    "lt",
+    "rb",
+    "rs",
+    "rs_down",
+    "rs_left",
+    "rs_right",
+    "rs_up",
+    "rt",
+    "start"
+  ]
+}

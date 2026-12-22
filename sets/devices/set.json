@@ -4,7 +4,6 @@
   "authored_by": "tools/draw_devices.py",
   "glyphs": [
     "gamepad",
-    "gamepad_body",
     "gamepad_flat",
     "gamepad_front",
     "gamepad_picture",
