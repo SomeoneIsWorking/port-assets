@@ -136,14 +136,16 @@ def face(letter: str) -> str:
 # blurred into one smudge. Two cues, so neither has to carry it alone.
 def shoulder(name: str) -> str:
     if name.endswith("b"):                       # bumper: a wide flat bar
+        height, weight = 22, 5.2
         shape = ('<rect x="4.8" y="19.4" width="62.4" height="33.2" rx="11" '
                  'fill="%s" stroke="%s" stroke-width="2.8"/>'
                  % (BODY_DARK, LIGHT))
     else:                                        # trigger: a tall paddle
+        height, weight = 18, 4.6                 # clear of the narrow rim
         shape = ('<rect x="12.6" y="4.8" width="46.8" height="62.4" rx="16.6" '
                  'fill="%s" stroke="%s" stroke-width="2.8"/>'
                  % (BODY_DARK, LIGHT))
-    return svg(shape, *lettering(name.upper(), 36, 36.5, 22, 5.2))
+    return svg(shape, *lettering(name.upper(), 36, 36.5, height, weight))
 
 
 # ---- menu buttons --------------------------------------------------------
