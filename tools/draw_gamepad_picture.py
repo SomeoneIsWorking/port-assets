@@ -19,9 +19,9 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "sets" / "gamepad-picture"
 
-WIDTH, HEIGHT = 600, 432
+WIDTH, HEIGHT = 600, 440
 MM = 3.66
-MIDDLE, TOP = 300.0, 26.0
+MIDDLE, TOP = 300.0, 36.0
 
 LEFT_STICK = (-41.5, 34.0)
 RIGHT_STICK = (20.5, 56.0)
@@ -91,7 +91,7 @@ FACE_HALF = ("L 17 27.6 C 20.5 27.6 22.2 25.6 23.6 22 L 27 13.4 "
              "C 75 102 70 107 62.6 106.2 C 55.4 105.4 51.4 98.6 47.6 91.4 "
              "C 43.4 83.4 39.4 75.4 30 75.4")
 TRIGGER = ("M 33.6 6 C 34.6 -2 38.6 -6 44.6 -5.4 C 53 -4.6 58.6 1.6 61.6 13 "
-           "L 60 16 L 36 9 Z")
+           "L 60 14 C 54 9 46 6.6 36 6.4 Z")
 BUMPER = ("M 22.6 10.4 C 24.6 5.4 28.6 3 35 3 C 48 2.8 58.4 7 63.4 15.6 "
           "C 65.6 19.4 65.6 23.4 63.6 24.2 C 62.8 22.6 62.2 21.6 61.4 20.4 "
           "C 56 12.6 46 9.4 34.4 8.8 C 30.6 8.6 28.4 10 27 13.4 L 24.6 19.4 Z")
@@ -294,9 +294,8 @@ def lit_shoulder(commands: str, side: int, over: str | None = None) -> str:
             f'  <path d="{path(commands, side)}" fill="url(#lit)" {EDGE}/>']
     if over:
         body.append(f'  <path d="{path(over, side)}" fill="url(#gloss)" {EDGE}/>')
-    else:
-        body.append(f'  <path d="{path(BUMPER_SHINE, side)}" '
-                    'fill="url(#shine)" opacity="0.7"/>')
+    body.append(f'  <path d="{path(BUMPER_SHINE, side)}" '
+                'fill="url(#shine)" opacity="0.7"/>')
     return svg(body)
 
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 432" width="600" height="432">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
   <defs>
     <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D929B"/><stop offset="0.28" stop-color="#6A6E77"/><stop offset="0.62" stop-color="#484B53"/><stop offset="1" stop-color="#2B2D33"/></linearGradient>
     <radialGradient id="shoulder" ><stop offset="0" stop-color="#D5DAE2" stop-opacity="0.5"/><stop offset="0.5" stop-color="#AEB4BE" stop-opacity="0.16"/><stop offset="1" stop-color="#8D929B" stop-opacity="0"/></radialGradient>
@@ -17,9 +17,9 @@
     <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
   </defs>
   <g filter="url(#glow)" fill="#FFB21E" stroke="#FFB21E" stroke-width="9" stroke-linejoin="round" opacity="0.95">
-  <circle cx="451.89" cy="111.64" r="20.86" />
+  <circle cx="451.89" cy="121.64" r="20.86" />
   </g>
-  <circle cx="451.89" cy="111.64" r="23.42" fill="url(#dish)"/>
-  <circle cx="451.89" cy="111.64" r="20.86" fill="#FFD23C" stroke="#FFFFFF" stroke-width="2"/>
-  <path d="M-2.9 -3.7 L0 0.2 L2.9 -3.7 M0 0.2 V3.7" transform="translate(451.89 111.64) scale(3.66)" fill="none" stroke="#15161A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="451.89" cy="121.64" r="23.42" fill="url(#dish)"/>
+  <circle cx="451.89" cy="121.64" r="20.86" fill="#FFD23C" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M-2.9 -3.7 L0 0.2 L2.9 -3.7 M0 0.2 V3.7" transform="translate(451.89 121.64) scale(3.66)" fill="none" stroke="#15161A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
