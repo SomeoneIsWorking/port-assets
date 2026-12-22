@@ -60,8 +60,21 @@ def gamepad() -> str:
         '<rect x="34" y="34" width="5" height="3" rx="1.5" fill="%s"/>' % INK)
 
 
+def gamepad_body() -> str:
+    """The controller without its buttons, for a consumer that lays the prompt
+    glyphs over it: room for two sticks, a d-pad, four face buttons and
+    Back/Start, with the shoulders' row clear above it."""
+    return svg(
+        '<path d="M18 21 C11 21 7 27 5.5 37 L3.5 53 C2.5 61 6 66 12 65 '
+        'Q16 64 19 60 L23 56 Q25 54 29 54 H43 Q47 54 49 56 L53 60 '
+        'Q56 64 60 65 C66 66 69.5 61 68.5 53 L66.5 37 C65 27 61 21 54 21 '
+        'C49 21 46 23.5 42 23.5 H30 C26 23.5 23 21 18 21 Z" fill="%s" '
+        'stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (LIGHT, INK))
+
+
 def build() -> dict[str, str]:
-    return {"keyboard": keyboard(), "gamepad": gamepad()}
+    return {"keyboard": keyboard(), "gamepad": gamepad(),
+            "gamepad_body": gamepad_body()}
 
 
 def main() -> int:
