@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "sets" / "devices"
 INK = "#101014"
 LIGHT = "#F0F0F2"
+PAD_DARK = "#2E2A2C"
 
 
 def svg(*body: str) -> str:
@@ -87,10 +88,81 @@ def gamepad_picture() -> str:
                "#E9EBEE", "#A9AEB8")
 
 
+# The level pad, in a 256-unit space with x = 128 its middle: the left half of
+# the outline, mirrored for the right one.
+FRONT_LEFT = ((128, 68), ((112, 68), (100, 68), (88, 67)),
+              ((68, 65), (45, 67), (33, 87)), ((21, 108), (10, 152), (6, 186)),
+              ((3, 215), (12, 231), (29, 231)), ((45, 231), (53, 216), (61, 202)),
+              ((69, 187), (78, 180), (94, 180)), ((106, 180), (118, 180), (128, 180)))
+FRONT_STICKS = ((61, 101), (160, 132))
+FRONT_CROSS = (96, 132)
+FRONT_FACE = ((193, 118, "A", "#7BC94F"), (210, 101, "B", "#EE5A50"),
+              (176, 101, "X", "#4F9BEA"), (193, 84, "Y", "#F6C83A"))
+FRONT_CENTRE = ((108, 100), (148, 100))
+FRONT_LETTER = {"A": "M-3.4 4 L0 -4 L3.4 4 M-2.2 1.6 H2.2",
+                "B": "M-2.6 -4 V4 H0.6 A2.1 2.1 0 0 0 0.6 -0.2 H-2.6 M0.4 -0.2 "
+                     "A1.9 1.9 0 0 0 0.4 -4 H-2.6",
+                "X": "M-3 -4 L3 4 M3 -4 L-3 4",
+                "Y": "M-3.2 -4 L0 0.2 L3.2 -4 M0 0.2 V4"}
+
+
+def front_shell() -> str:
+    start, *curves = FRONT_LEFT
+    path = "M%g %g" % start
+    for curve in curves:
+        path += " C" + " ".join("%g %g" % point for point in curve)
+    points = [start] + [point for curve in curves for point in curve]
+    back = [(256 - x, y) for x, y in reversed(points)][1:]
+    for i in range(0, len(back), 3):
+        path += " C" + " ".join("%g %g" % point for point in back[i:i + 3])
+    return path + " Z"
+
+
+def front_cross(arm: float, half: float) -> str:
+    x, y = FRONT_CROSS
+    long = arm - half
+    return ("M%g %g h%g v%g h%g v%g h-%g v%g h-%g v-%g h-%g v-%g h%g Z" % (
+        x - half, y - arm, 2 * half, long, long, 2 * half, long, long,
+        2 * half, long, long, 2 * half, long))
+
+
 def gamepad_front() -> str:
-    """The same controller level and in grey, for a help page whose lines point
-    at its buttons."""
-    return pad("translate(0 -1.6)", "#A9AEB8", "#878C97")
+    """An Xbox controller level, in flat greys with thin even lines, for a help
+    page whose lines point at its buttons (128 pixels and up)."""
+    line = 'stroke="%s" stroke-width="1.5"' % PAD_DARK
+    bumper = ("M31 92 C38 70 56 58 79 57.5 C90 57.3 96 59 99 63 L101 69 "
+              "L70 76 Z")
+    body = ['<g transform="scale(0.28125)" stroke-linejoin="round" '
+            'stroke-linecap="round">',
+            '<path d="%s" fill="%s" %s/>' % (bumper, PAD_DARK, line),
+            '<path transform="matrix(-1 0 0 1 256 0)" d="%s" fill="%s" %s/>'
+            % (bumper, PAD_DARK, line),
+            '<path d="%s" fill="#9B9CA0" %s/>' % (front_shell(), line),
+            '<path d="M92 67.4 C96 78 101 84 112 84 H144 C155 84 160 78 164 67.4" '
+            'fill="none" %s/>' % line]
+    for x, y in FRONT_STICKS:
+        body += ['<circle cx="%g" cy="%g" r="20" fill="none" %s/>' % (x, y, line),
+                 '<circle cx="%g" cy="%g" r="16.5" fill="%s"/>' % (x, y + 1, PAD_DARK),
+                 '<circle cx="%g" cy="%g" r="14" fill="#545457"/>' % (x, y - 1.5)]
+    x, y = FRONT_CROSS
+    body += ['<circle cx="%g" cy="%g" r="20" fill="none" %s/>' % (x, y, line),
+             '<path d="%s" fill="%s" %s/>' % (front_cross(15, 5.2), PAD_DARK, line)]
+    for x, y, letter, colour in FRONT_FACE:
+        body += ['<circle cx="%g" cy="%g" r="9.2" fill="%s"/>' % (x, y, PAD_DARK),
+                 '<path transform="translate(%g %g)" d="%s" fill="none" stroke="%s" '
+                 'stroke-width="2"/>' % (x, y, FRONT_LETTER[letter], colour)]
+    for x, y in FRONT_CENTRE:
+        body.append('<circle cx="%g" cy="%g" r="6.2" fill="%s"/>' % (x, y, PAD_DARK))
+    (vx, vy), (mx, my) = FRONT_CENTRE
+    body += ['<path d="M%g %g h3.8 v3.8 h-3.8 z M%g %g h3.8 v3.8" fill="none" '
+             'stroke="%s" stroke-width="1"/>' % (vx - 2.9, vy - 0.9, vx - 0.9, vy - 2.9, LIGHT),
+             '<path d="M%g %g h6 m-6 2.8 h6 m-6 2.8 h6" fill="none" stroke="%s" '
+             'stroke-width="1.1"/>' % (mx - 3, my - 2.8, LIGHT),
+             '<circle cx="128" cy="76" r="5.6" fill="%s"/>' % LIGHT,
+             '<circle cx="128" cy="76" r="5.6" fill="none" %s/>' % line,
+             '<rect x="123" y="109" width="10" height="4.6" rx="2.3" fill="%s"/>' % PAD_DARK,
+             '</g>']
+    return svg(*body)
 
 
 def gamepad_flat() -> str:
@@ -98,11 +170,11 @@ def gamepad_flat() -> str:
     def hole(x: float, y: float, r: float) -> str:
         return "M%.4g %.4g a%s %s 0 1 0 %s 0 a%s %s 0 1 0 -%s 0 Z" % (
             x - r, y, r, r, 2 * r, r, r, 2 * r)
-    holes = [hole(x, y, 5.4) for x, y in ((18.6, 28), (43.6, 39.4))]
-    holes += [hole(x, y, 2.7) for x, y in ((54, 33.4), (60, 27.4), (48, 27.4),
-                                           (54, 21.4))]
-    return svg('<path transform="translate(0 -1.6)" d="%s" fill="#FFFFFF" '
-               'fill-rule="evenodd"/>' % " ".join([PAD_SHELL, PAD_CROSS, *holes]))
+    holes = [hole(x, y, 13) for x, y in FRONT_STICKS]
+    holes += [hole(x, y, 7.6) for x, y, _, _ in FRONT_FACE]
+    return svg('<path transform="scale(0.28125)" d="%s" fill="#FFFFFF" '
+               'fill-rule="evenodd"/>'
+               % " ".join([front_shell(), front_cross(15, 5.2), *holes]))
 
 
 def pad(transform: str, shell: str, shade: str) -> str:
