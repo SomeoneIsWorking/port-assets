@@ -35,6 +35,7 @@ DARK = "#101010"
 LIGHT = "#DCDCDC"
 WHITE = "#FFFFFF"
 BODY_DARK = "#303030"
+STICK_LIGHT = "#BEBEBE"
 FACE = {"a": "#5FB13A", "b": "#D13B33", "x": "#2E6DB4", "y": "#E8B21F"}
 
 HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"'
@@ -244,13 +245,14 @@ def stick_letter(side: str, cx: float, cy: float, height: float) -> str:
 
 
 # A stick to push, not click: the cap from above with one letter, or none when
-# either stick does. `press` puts an arrow on it for a click of either stick.
+# either stick does. Without a letter the cap is light: a dark one reads as a hole
+# on a dark bar. `press` puts an arrow on it for a click of either stick.
 def stick_cap(letter: str) -> str:
     return svg(
         '<circle cx="36" cy="36" r="32.2" fill="%s" stroke="%s" '
         'stroke-width="3.4"/>' % (LIGHT, DARK),
         '<circle cx="36" cy="36" r="22.6" fill="%s" stroke="%s" '
-        'stroke-width="4.4"/>' % (BODY_DARK, DARK),
+        'stroke-width="4.4"/>' % (BODY_DARK if letter else STICK_LIGHT, DARK),
         *(lettering(letter, 36, 36.4, 22, 5.6) if letter else ()))
 
 
@@ -259,7 +261,7 @@ def stick_press() -> str:
         '<circle cx="36" cy="43" r="25.6" fill="%s" stroke="%s" '
         'stroke-width="3.4"/>' % (LIGHT, DARK),
         '<circle cx="36" cy="43" r="17" fill="%s" stroke="%s" '
-        'stroke-width="3.4"/>' % (BODY_DARK, DARK),
+        'stroke-width="3.4"/>' % (STICK_LIGHT, DARK),
         '<path d="M29.5 3 h13 v18 h11 L36 42 L18.5 21 h11 z" fill="%s" '
         'stroke="%s" stroke-width="4" stroke-linejoin="round"/>'
         % (WHITE, DARK))
