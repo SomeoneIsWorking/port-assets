@@ -45,6 +45,12 @@ ACTIONS = {
            '<path d="M44 14h12m-6-6v12" fill="none"/>',
     "jump": '<path d="M36 8 16 29h13v20h14V29h13Z"/>'
             '<path d="M14 60q22-16 44 0" fill="none"/>',
+    # A roll along the ground: a curled arrow over a floor line.
+    "roll": '<path d="M40 54A18 18 0 1 1 54 37" fill="none" stroke-width="13"/>'
+            '<path d="M40 54A18 18 0 1 1 54 37" fill="none" stroke="#F2F7FA" stroke-width="6"/>'
+            '<path d="M43 36h22L54 51Z"/>'
+            '<path d="M12 63h48" fill="none" stroke-width="8"/>'
+            '<path d="M12 63h48" fill="none" stroke="#F2F7FA" stroke-width="3"/>',
     "powers": '<circle cx="36" cy="36" r="27"/>'
               '<path d="m39 16-18 24h13l-2 16 19-25H38Z" fill="#101820" stroke="none"/>',
     "pause": '<rect x="17" y="13" width="13" height="46" rx="3"/>'
