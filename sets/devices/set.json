@@ -5,6 +5,8 @@
   "glyphs": [
     "gamepad",
     "gamepad_body",
+    "gamepad_flat",
+    "gamepad_front",
     "gamepad_picture",
     "keyboard"
   ]

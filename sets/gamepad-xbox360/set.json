@@ -25,6 +25,7 @@
     "ls_up",
     "ls_vertical",
     "lt",
+    "menu",
     "rb",
     "rs",
     "rs_down",
@@ -34,6 +35,12 @@
     "rs_up",
     "rs_vertical",
     "rt",
-    "start"
+    "start",
+    "stick",
+    "stick_l",
+    "stick_press",
+    "stick_r",
+    "stick_vertical",
+    "view"
   ]
 }

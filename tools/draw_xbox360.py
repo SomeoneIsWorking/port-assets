@@ -163,6 +163,25 @@ def back() -> str:
         '<rect x="18" y="20" width="7" height="32" rx="3" fill="%s"/>' % DARK)
 
 
+# The names newer Xbox pads print on the same two buttons.
+def menu() -> str:
+    return svg(
+        '<circle cx="36" cy="36" r="30" fill="%s" stroke="%s" stroke-width="6"/>'
+        % (LIGHT, DARK),
+        '<g fill="%s"><rect x="19" y="21" width="34" height="6.4" rx="3"/>'
+        '<rect x="19" y="32.8" width="34" height="6.4" rx="3"/>'
+        '<rect x="19" y="44.6" width="34" height="6.4" rx="3"/></g>' % DARK)
+
+
+def view() -> str:
+    return svg(
+        '<circle cx="36" cy="36" r="30" fill="%s" stroke="%s" stroke-width="6"/>'
+        % (LIGHT, DARK),
+        '<g fill="%s" stroke="%s" stroke-width="5" stroke-linejoin="round">'
+        '<rect x="29" y="19" width="22" height="19"/>'
+        '<rect x="20" y="31" width="22" height="19"/></g>' % (LIGHT, DARK))
+
+
 def guide() -> str:
     return svg(
         '<circle cx="36" cy="36" r="30" fill="%s" stroke="%s" stroke-width="6"/>'
@@ -222,6 +241,36 @@ def stick_letter(side: str, cx: float, cy: float, height: float) -> str:
                                  height * 0.24))
 
 
+# A stick to push, not click: the cap from above with one letter, or none when
+# either stick does. `press` puts an arrow on it for a click of either stick.
+def stick_cap(letter: str) -> str:
+    return svg(
+        '<circle cx="36" cy="36" r="32.2" fill="%s" stroke="%s" '
+        'stroke-width="3.4"/>' % (LIGHT, DARK),
+        '<circle cx="36" cy="36" r="22.6" fill="%s" stroke="%s" '
+        'stroke-width="4.4"/>' % (BODY_DARK, DARK),
+        *(lettering(letter, 36, 36.4, 22, 5.6) if letter else ()))
+
+
+def stick_press() -> str:
+    return svg(
+        '<circle cx="36" cy="43" r="25.6" fill="%s" stroke="%s" '
+        'stroke-width="3.4"/>' % (LIGHT, DARK),
+        '<circle cx="36" cy="43" r="17" fill="%s" stroke="%s" '
+        'stroke-width="3.4"/>' % (BODY_DARK, DARK),
+        '<path d="M29.5 3 h13 v18 h11 L36 42 L18.5 21 h11 z" fill="%s" '
+        'stroke="%s" stroke-width="4" stroke-linejoin="round"/>'
+        % (WHITE, DARK))
+
+
+def stick_vertical() -> str:
+    return svg(*('<path d="%s" fill="%s" stroke="%s" stroke-width="4" '
+                 'stroke-linejoin="round"/>'
+                 % (STICK_WEDGE[d], WHITE, BODY_DARK) for d in AXIS["vertical"]),
+               '<circle cx="36" cy="36" r="13" fill="%s" stroke="%s" '
+               'stroke-width="6"/>' % (BODY_DARK, LIGHT))
+
+
 def stick(side: str, what: str) -> str:
     if what == "click":                          # the cap, its ring, its name
         return svg(
@@ -256,6 +305,13 @@ def build() -> dict[str, str]:
     out["start"] = start()
     out["back"] = back()
     out["guide"] = guide()
+    out["menu"] = menu()
+    out["view"] = view()
+    out["stick"] = stick_cap("")
+    out["stick_l"] = stick_cap("L")
+    out["stick_r"] = stick_cap("R")
+    out["stick_press"] = stick_press()
+    out["stick_vertical"] = stick_vertical()
     out["dpad"] = dpad(None)
     for d in ("up", "down", "left", "right", "horizontal", "vertical"):
         out["dpad_" + d] = dpad(d)
