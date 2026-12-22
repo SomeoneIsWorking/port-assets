@@ -46,19 +46,24 @@ def keyboard() -> str:
         '<rect x="55" y="46" width="8" height="5" rx="1" fill="%s"/>' % INK)
 
 
+# The label pad: the level pad's outline with only what 18 pixels can show.
+LABEL_STICKS = ((63, 104, 18), (159, 142, 17))
+LABEL_CROSS = (98, 142)
+LABEL_FACE = ((188, 126, "#5DB836"), (207, 107, "#EE4B40"),
+              (169, 107, "#3F8FEA"), (188, 88, "#F2B91D"))
+
+
 def gamepad() -> str:
-    return svg(
-        '<path d="M19 23 C12 23 8 29 6 39 L4 51 C3 58 7 63 13 62 '
-        'Q16 61 20 57 L27 51 Q31 48 36 48 Q41 48 45 51 L52 57 '
-        'Q56 61 59 62 C65 63 69 58 68 51 L66 39 C64 29 60 23 53 23 '
-        'C47 23 43 27 36 27 C29 27 25 23 19 23 Z" fill="%s" '
-        'stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (LIGHT, INK),
-        '<path d="M14 35 h6 v-6 h6 v6 h6 v6 h-6 v6 h-6 v-6 h-6 z" fill="%s"/>' % INK,
-        '<circle cx="52" cy="31" r="3.5" fill="%s"/>' % INK,
-        '<circle cx="60" cy="39" r="3.5" fill="%s"/>' % INK,
-        '<circle cx="44" cy="39" r="3.5" fill="%s"/>' % INK,
-        '<circle cx="52" cy="47" r="3.5" fill="%s"/>' % INK,
-        '<rect x="34" y="34" width="5" height="3" rx="1.5" fill="%s"/>' % INK)
+    """A light controller with its four buttons in their colours."""
+    body = ['<g transform="translate(36 36) scale(0.262) translate(-128 -148)">',
+            '<path d="%s" fill="%s" stroke="%s" stroke-width="14" '
+            'stroke-linejoin="round"/>' % (front_shell(), LIGHT, INK)]
+    body += ['<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, y, r, INK)
+             for x, y, r in LABEL_STICKS]
+    body.append('<path d="%s" fill="%s"/>' % (cross(*LABEL_CROSS, 19, 7), INK))
+    body += ['<circle cx="%d" cy="%d" r="10.5" fill="%s"/>' % (x, y, colour)
+             for x, y, colour in LABEL_FACE]
+    return svg(*body, '</g>')
 
 
 PAD_SHELL = ("M19 17.5 C11 17.5 8 23 6 32 L2.6 49 C1.4 57 5 62 11 60.6 "
@@ -106,8 +111,7 @@ def front_shell() -> str:
     return path + " Z"
 
 
-def front_cross(arm: float, half: float) -> str:
-    x, y = FRONT_CROSS
+def cross(x: float, y: float, arm: float, half: float) -> str:
     long = arm - half
     return ("M%g %g h%g v%g h%g v%g h-%g v%g h-%g v-%g h-%g v-%g h%g Z" % (
         x - half, y - arm, 2 * half, long, long, 2 * half, long, long,
@@ -134,7 +138,7 @@ def gamepad_front() -> str:
                  '<circle cx="%g" cy="%g" r="14" fill="#545457"/>' % (x, y - 1.5)]
     x, y = FRONT_CROSS
     body += ['<circle cx="%g" cy="%g" r="20" fill="none" %s/>' % (x, y, line),
-             '<path d="%s" fill="%s" %s/>' % (front_cross(15, 5.2), PAD_DARK, line)]
+             '<path d="%s" fill="%s" %s/>' % (cross(*FRONT_CROSS, 15, 5.2), PAD_DARK, line)]
     for x, y, letter, colour in FRONT_FACE:
         body += ['<circle cx="%g" cy="%g" r="9.2" fill="%s"/>' % (x, y, PAD_DARK),
                  '<path transform="translate(%g %g)" d="%s" fill="none" stroke="%s" '
@@ -162,7 +166,7 @@ def gamepad_flat() -> str:
     holes += [hole(x, y, 7.6) for x, y, _, _ in FRONT_FACE]
     return svg('<path transform="scale(0.28125)" d="%s" fill="#FFFFFF" '
                'fill-rule="evenodd"/>'
-               % " ".join([front_shell(), front_cross(15, 5.2), *holes]))
+               % " ".join([front_shell(), cross(*FRONT_CROSS, 15, 5.2), *holes]))
 
 
 def pad(transform: str, shell: str, shade: str) -> str:
