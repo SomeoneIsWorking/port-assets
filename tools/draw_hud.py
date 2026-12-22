@@ -2,7 +2,7 @@
 """Author the HUD set: the frames and counters a game HUD is put together from.
 
 The consumer composites what changes at runtime: a glyph or an item icon inside
-`ring` or `slot`, `heart` cropped over `heart_empty` for a part of a heart,
+`ring` or `slot` or on `dpad`'s arms, `heart` cropped over `heart_empty` for a part of a heart,
 `bar_fill` cropped over `bar` for a meter, `note` tinted with a song's colour.
 Every glyph is a 72-unit box; `bar` and `bar_fill` are 216x24 and stretch along
 their length, and `panel` is 108x240.
@@ -55,6 +55,14 @@ def build() -> dict[str, str]:
         # A touch-only item button: the same glass, squared.
         "slot": svg('  <rect x="5" y="5" width="62" height="62" rx="12" fill="%s" '
                     'fill-opacity="0.45" stroke="%s" stroke-width="4"/>\n' % (DARK, LIGHT)),
+        # Four buttons in one: a big D-pad whose arms each hold an item icon, their middles 23 from
+        # the glyph's.
+        "dpad": svg('  <path d="M29 5h14a6 6 0 0 1 6 6v12h12a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-12v12'
+                    'a6 6 0 0 1-6 6h-14a6 6 0 0 1-6-6v-12h-12a6 6 0 0 1-6-6v-14a6 6 0 0 1 6-6h12'
+                    'v-12a6 6 0 0 1 6-6Z" fill="%s" fill-opacity="0.45" stroke="%s" '
+                    'stroke-width="4" stroke-linejoin="round"/>\n'
+                    '  <circle cx="36" cy="36" r="5" fill="%s" fill-opacity="0.35"/>\n'
+                    % (DARK, LIGHT, LIGHT)),
         # A plate behind a group of buttons, 9:20; it hides what is under it.
         "panel": svg('  <rect width="108" height="240" fill="%s"/>\n'
                      '  <rect x="3" y="3" width="102" height="234" rx="12" fill="none" '
