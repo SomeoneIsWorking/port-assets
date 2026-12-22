@@ -57,6 +57,8 @@ ACTIONS = {
              '<rect x="42" y="13" width="13" height="46" rx="3"/>',
     # Hold-to-fast-forward: two chevrons, the universal transport mark.
     "turbo": '<path d="M14 20 40 36 14 52Z"/><path d="M34 20 60 36 34 52Z"/>',
+    # Hold-to-rewind: the same mark, mirrored.
+    "rewind": '<path d="M58 20 32 36 58 52Z"/><path d="M38 20 12 36 38 52Z"/>',
     # A view/camera toggle: body, viewfinder step, and a dark lens.
     "camera": '<path d="M13 24h13l5-7h14l5 7h9q4 0 4 4v22q0 4-4 4H13q-4 0-4-4'
               'V28q0-4 4-4Z"/>'
