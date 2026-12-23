@@ -10,6 +10,7 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 
 | Set | What it is |
 |---|---|
+| `sets/console-frames` | A whole picture for an old console's game on a tall screen: a black 4:3 screen (its rectangle is in `tools/draw_console_frames.py`) in a television, with the console under it, as SVG and as a PNG for a consumer that downloads one. `front_loader_portrait` is a grey front-loading console of the eighties, without a maker's name or logo. |
 | `sets/devices` | Generic keyboard and gamepad silhouettes for device indicators and mapping-column headers. `gamepad_picture` is an Xbox controller in colour, for a menu that shows the pad itself (64 pixels and up); `gamepad_front` is one seen level, in flat greys with thin lines, for a help page that points at its buttons (128 pixels and up), and `gamepad_flat` its white silhouette. |
 | `sets/gamepad-picture` | A shaded controller from the front, for a page that shows which button does what (240 pixels wide and up): `gamepad` is the whole pad, and each other file is one button, trigger or direction lit, on the same viewBox, to lay over it. |
 | `sets/gamepad-xbox360` | Xbox 360 controller glyphs — face buttons, bumpers, triggers, d-pad (neutral, **one per direction** and one per axis), sticks (click, each direction and each axis; the cap to push with or without its letter), Start/Back/Guide, and the Menu and View marks newer pads print on Start and Back. |
@@ -21,7 +22,7 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 
 ```python
 import port_assets
-port_assets.sets()                             # ['devices', 'gamepad-picture', 'gamepad-xbox360', 'hud', 'keyboard', 'touch-controls']
+port_assets.sets()                             # ['console-frames', 'devices', 'gamepad-picture', 'gamepad-xbox360', 'hud', 'keyboard', 'touch-controls']
 port_assets.names('gamepad-xbox360')           # every glyph, checked against the files
 port_assets.path('gamepad-xbox360', 'dpad_up') # -> .../dpad_up.svg
 port_assets.path('devices', 'keyboard')         # generic device indicator

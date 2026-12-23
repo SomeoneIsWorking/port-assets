@@ -1,0 +1,8 @@
+{
+  "name": "console-frames",
+  "description": "The picture an old console's game plays in on a tall screen",
+  "authored_by": "tools/draw_console_frames.py",
+  "glyphs": [
+    "front_loader_portrait"
+  ]
+}
