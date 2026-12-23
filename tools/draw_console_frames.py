@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw `sets/console-frames`: the picture an old console's game plays in on a tall screen.
 
-Each frame is one drawing with a black screen in it (`SCREENS` has its rectangle) and the console
-under it, on black so a taller room shows no seam. No maker's name, logo or character
+Each frame is one drawing with a clear screen in it, for the game's picture to show through
+(`SCREENS` has its rectangle), and the console under it, on black so a taller room shows no seam. No maker's name, logo or character
 is drawn. `--png DIR` also rasterises each at its own size, for a consumer that takes a PNG (needs
 the cairosvg package: `uv run --with cairosvg python tools/draw_console_frames.py --png sets/console-frames`).
 """
@@ -19,9 +19,18 @@ WIDTH, HEIGHT = 1200, 1500
 SCREENS = {"front_loader_portrait": (40, 60, 1120, 840)}
 
 
+def around(screen: tuple[int, int, int, int], x: int, y: int, w: int, h: int, r: int, fill: str) -> str:
+    """A rectangle with round corners and `screen` cut out of it."""
+    sx, sy, sw, sh = screen
+    return (f'<path fill-rule="evenodd" fill="{fill}" d="M{x + r} {y} H{x + w - r} Q{x + w} {y} {x + w} {y + r} '
+            f'V{y + h - r} Q{x + w} {y + h} {x + w - r} {y + h} H{x + r} Q{x} {y + h} {x} {y + h - r} '
+            f'V{y + r} Q{x} {y} {x + r} {y} Z M{sx} {sy} H{sx + sw} V{sy + sh} H{sx} Z"/>')
+
+
 def front_loader() -> str:
     """A grey front-loading console of the eighties under a television's screen."""
-    x, y, w, h = SCREENS["front_loader_portrait"]
+    screen = SCREENS["front_loader_portrait"]
+    x, y, w, h = screen
     top, seam, foot = 960, 1140, 1440
     parts = [
         '<defs>'
@@ -36,11 +45,10 @@ def front_loader() -> str:
         '<radialGradient id="glow"><stop offset="0" stop-color="#ff4a33" stop-opacity=".7"/>'
         '<stop offset="1" stop-color="#ff4a33" stop-opacity="0"/></radialGradient>'
         '</defs>',
-        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#000"/>',
+        around(screen, 0, 0, WIDTH, HEIGHT, 0, "#000"),
         # The television around the screen.
-        f'<rect x="4" y="14" width="{WIDTH - 8}" height="{h + 92}" rx="44" fill="url(#set)"/>',
-        f'<rect x="{x - 14}" y="{y - 14}" width="{w + 28}" height="{h + 28}" rx="26" fill="#050506"/>',
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#000"/>',
+        around(screen, 4, 14, WIDTH - 8, h + 92, 44, "url(#set)"),
+        around(screen, x - 14, y - 14, w + 28, h + 28, 26, "#050506"),
         # The console: the light lid, the dark band the cartridge door closes, the darker body.
         f'<path d="M60 {top + 22} Q60 {top} 82 {top} H1118 Q1140 {top} 1140 {top + 22} V{seam} H60 Z" fill="url(#lid)"/>',
         f'<rect x="84" y="{top}" width="1032" height="3" rx="1.5" fill="#f3f1ec" opacity=".8"/>',
