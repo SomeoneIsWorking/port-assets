@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+    <rect width="72" height="72" fill="#FFFFFF"/>
+    <rect x="21" y="23" width="30" height="5" rx="2" fill="#000000"/><rect x="21" y="33.5" width="30" height="5" rx="2" fill="#000000"/><rect x="21" y="44" width="30" height="5" rx="2" fill="#000000"/>
+  </mask>
+  <g fill="#FFFFFF" mask="url(#cut)"><circle cx="36" cy="36" r="28.2"/></g>
+</svg>

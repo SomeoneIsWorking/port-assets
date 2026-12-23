@@ -29,7 +29,7 @@ import port_assets                                              # noqa: E402
 
 SMALLEST = 18          # xmen2's font-atlas cell; the tightest consumer so far
 MIN_INK = 0.04         # fraction of the cell that must be opaque
-FONT_INDEPENDENT_SETS = {"gamepad-picture", "gamepad-xbox360", "touch-controls"}
+FONT_INDEPENDENT_SETS = {"gamepad-flat", "gamepad-picture", "gamepad-xbox360", "touch-controls"}
 
 # Layers laid over a picture, which are never a cell of their own: they are
 # checked at the smallest width the picture is drawn at, for some ink each.
@@ -40,6 +40,12 @@ MIN_LAYER_INK = 0.002
 # spelled out rather than derived from the names, so adding a family is a
 # deliberate act and a typo cannot silently empty one.
 FAMILIES = {
+    "gamepad-flat": [
+        ["dpad", "dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
+         "dpad_vertical", "dpad_all"],
+        ["lb", "rb", "lt", "rt"],
+        ["face_a", "face_b", "face_x", "face_y", "menu", "view"],
+    ],
     "gamepad-xbox360": [
         ["dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
          "dpad_vertical"],

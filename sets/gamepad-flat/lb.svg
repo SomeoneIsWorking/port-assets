@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+    <rect width="72" height="72" fill="#FFFFFF"/>
+    <path d="M18.36 26L18.36 47M18.36 47L31.38 47M37.26 26L37.26 47M37.26 26L47.34 26M47.34 26A5.25 5.25 0 0 1 47.34 36.5M47.34 36.5L37.26 36.5M37.26 36.5L48.39 36.5M48.39 36.5A5.25 5.25 0 0 1 48.39 47M48.39 47L37.26 47" fill="none" stroke="#000000" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <g fill="#FFFFFF" mask="url(#cut)"><path d="M21 11.6h38a5 5 0 0 1 5 5v39a5 5 0 0 1 -5 5h-46a5 5 0 0 1 -5 -5v-31a13 13 0 0 1 13 -13z"/></g>
+</svg>

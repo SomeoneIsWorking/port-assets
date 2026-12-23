@@ -1,0 +1,25 @@
+{
+  "name": "gamepad-flat",
+  "description": "Xbox buttons as one white shape with the mark cut out, for prompts a game tints itself",
+  "authored_by": "tools/draw_flat_prompts.py",
+  "glyphs": [
+    "dpad",
+    "dpad_all",
+    "dpad_down",
+    "dpad_horizontal",
+    "dpad_left",
+    "dpad_right",
+    "dpad_up",
+    "dpad_vertical",
+    "face_a",
+    "face_b",
+    "face_x",
+    "face_y",
+    "lb",
+    "lt",
+    "menu",
+    "rb",
+    "rt",
+    "view"
+  ]
+}
