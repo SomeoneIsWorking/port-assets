@@ -43,8 +43,8 @@ ACTIONS = {
     "use": '<path d="M26 39V17a5 5 0 0 1 10 0v15l5-4 6 4 6 3v12'
            'L42 59H29L16 45q-5-8 1-10 3-1 9 4Z"/>'
            '<path d="M44 14h12m-6-6v12" fill="none"/>',
-    "jump": '<path d="M36 8 16 29h13v20h14V29h13Z"/>'
-            '<path d="M14 60q22-16 44 0" fill="none"/>',
+    "jump": '<path d="M36 6 16 27h13v19h14V27h13Z"/>'
+            '<path d="M14 63q22-14 44 0" fill="none" stroke-width="9"/><path d="M14 63q22-14 44 0" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     # A roll along the ground: a curled arrow over a floor line.
     "roll": '<path d="M40 54A18 18 0 1 1 54 37" fill="none" stroke-width="13"/>'
             '<path d="M40 54A18 18 0 1 1 54 37" fill="none" stroke="#F2F7FA" stroke-width="6"/>'
@@ -83,15 +83,19 @@ ACTIONS = {
     "fire": '<g transform="rotate(-45 36 36)"><path d="M9 25h12v22H9Z"/>'
             '<path d="M25 25h18q17 2 22 11-5 9-22 11H25Z"/></g>',
     # Crouch is the counterpart of jump; a drawn figure reads as anything but at a button's size.
-    "crouch": '<path d="M36 50 16 29h13V9h14v20h13Z"/><path d="M12 62h48" fill="none"/>',
     "grenade": '<path d="M29 18h13v9H29Z"/><path d="M42 13h7q7 0 9 8l3 13-6 2-4-12H42Z"/>'
                '<path d="M35 27a18 18 0 1 0 .01 0Z"/><path d="M19 40h33M21 51h29M35 28v35" fill="none"/>'
                '<circle cx="21" cy="17" r="7" fill="none" stroke-width="10"/>'
                '<circle cx="21" cy="17" r="7" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
+    "crouch": '<path d="M36 49 16 28h13V8h14v20h13Z"/>'
+              '<path d="M14 62h44" fill="none" stroke-width="9"/>'
+              '<path d="M14 62h44" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     # A fighter's controls, and a flame.
     "punch": '<path d="M6 30h12v24H6Z"/><path d="M18 27q0-8 8-9h26q12 0 12 12v14q0 12-12 12H26q-8 0-8-8Z"/>'
              '<path d="M38 18v14M49 18v13" fill="none"/><path d="M20 32h30q7 0 7 6t-7 6H34"/>',
-    "kick": '<path d="M10 10 28 6l8 26 22-9q8-2 8 5v14L30 56q-9 3-12-6Z"/><path d="M12 64h34" fill="none"/>',
+    "kick": '<path d="M10 10 28 6l8 26 22-9q8-2 8 5v14L30 56q-9 3-12-6Z"/>'
+            '<path d="M14 65h30" fill="none" stroke-width="9"/>'
+            '<path d="M14 65h30" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     "flame": '<path d="M38 5q2 12 11 21 9 10 9 21 0 19-22 19T14 47q0-11 8-18 1 7 6 9-2-19 10-33Z"/>'
              '<path d="M37 38q8 7 8 14 0 8-9 8t-9-8q0-6 5-9 1 4 4 5 0-5 1-10Z" fill="#101820" stroke="none"/>',
     # A figure swinging on a line, and a small web to throw.
