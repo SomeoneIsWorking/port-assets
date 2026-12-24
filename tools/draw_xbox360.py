@@ -131,22 +131,26 @@ def face(letter: str) -> str:
 # single `R` and distinguished bumper from trigger by INVERTING the fill; at
 # 18x18 that is not a cue a player can act on, and the report that killed it
 # asked whether R meant RB or RT.
-# The SHAPE differs too, and not only the letters: a bumper is the wide flat
-# bar across the top of the pad, a trigger the tall paddle under it, and at
-# very small sizes the silhouette is what survives when the two letters have
-# blurred into one smudge. Two cues, so neither has to carry it alone.
+# The shape differs too: a low bumper and a taller, rounder trigger still tell apart
+# where the letters blur. One outer corner is round, as the button is on the pad.
+# `gamepad-flat` cuts its marks out of these same shapes.
+BUMPER = {"lb": "M21 15.5h38a5 5 0 0 1 5 5v31a5 5 0 0 1 -5 5h-46a5 5 0 0 1 -5 -5v-23a13 13 0 0 1 13 -13z",
+          "rb": "M51 15.5h-38a5 5 0 0 0 -5 5v31a5 5 0 0 0 5 5h46a5 5 0 0 0 5 -5v-23a13 13 0 0 0 -13 -13z"}
+TRIGGER = {"lt": "M35 7.8h24.2a5 5 0 0 1 5 5v46.4a5 5 0 0 1 -5 5h-46.4a5 5 0 0 1 -5 -5v-24.2a27.2 27.2 0 0 1 27.2 -27.2z",
+           "rt": "M37 7.8h-24.2a5 5 0 0 0 -5 5v46.4a5 5 0 0 0 5 5h46.4a5 5 0 0 0 5 -5v-24.2a27.2 27.2 0 0 0 -27.2 -27.2z"}
+SHOULDER_LETTERS = 21
+SHOULDER_WEIGHT = 4.8
+BUMPER_CENTRE = 36.5
+TRIGGER_CENTRE = 38
+
+
 def shoulder(name: str) -> str:
-    if name.endswith("b"):                       # bumper: a wide flat bar
-        height, weight = 22, 5.2
-        shape = ('<rect x="4.8" y="19.4" width="62.4" height="33.2" rx="11" '
-                 'fill="%s" stroke="%s" stroke-width="2.8"/>'
-                 % (BODY_DARK, LIGHT))
-    else:                                        # trigger: a tall paddle
-        height, weight = 18, 4.6                 # clear of the narrow rim
-        shape = ('<rect x="12.6" y="4.8" width="46.8" height="62.4" rx="16.6" '
-                 'fill="%s" stroke="%s" stroke-width="2.8"/>'
-                 % (BODY_DARK, LIGHT))
-    return svg(shape, *lettering(name.upper(), 36, 36.5, height, weight))
+    shape, centre = ((BUMPER[name], BUMPER_CENTRE) if name in BUMPER
+                     else (TRIGGER[name], TRIGGER_CENTRE))
+    return svg('<path d="%s" fill="%s" stroke="%s" stroke-width="2.8"/>'
+               % (shape, BODY_DARK, LIGHT),
+               *lettering(name.upper(), 36, centre, SHOULDER_LETTERS,
+                          SHOULDER_WEIGHT))
 
 
 # ---- menu buttons --------------------------------------------------------

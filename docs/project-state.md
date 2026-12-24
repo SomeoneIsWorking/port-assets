@@ -35,6 +35,8 @@ rasters and manifest/file drift at target size. On 2026-12-15 (Fedora desktop) t
 stroke-lettered prompts drawn for sms-pc-port better than this set's filled letters, whose shoulder
 labels had malformed shapes; the face buttons, shoulders and stick caps were redrawn in that style
 (`tools/sheet.py gamepad-xbox360 --size 64`).
+On 2026-12-24 (Fedora) the user found this set's shoulder buttons cramped beside the flat set's, and the flat bumpers
+too tall. Both sets now share one shape for each: the flat triggers, and bumpers 41 units high, between the old two.
 
 ### S003 — Keyboard keycaps
 

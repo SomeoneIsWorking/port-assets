@@ -2,8 +2,8 @@
 """Author the `gamepad-flat` glyph set.
 
 Xbox buttons in one colour: a white shape with its mark cut out of it, for a game that
-tints its prompts or draws them on any background. The letters are those of
-`gamepad-xbox360`.
+tints its prompts or draws them on any background. The letters and the
+shoulder shapes are those of `gamepad-xbox360`.
 
     python3 tools/draw_flat_prompts.py            # rewrite sets/gamepad-flat/
     python3 tools/draw_flat_prompts.py --check    # fail if the checked-in files differ
@@ -16,16 +16,12 @@ import json
 from pathlib import Path
 import sys
 
-from draw_xbox360 import HEAD, TAIL, WHITE, text_path
+from draw_xbox360 import (BUMPER, BUMPER_CENTRE, HEAD, SHOULDER_LETTERS, SHOULDER_WEIGHT, TAIL, TRIGGER,
+                          TRIGGER_CENTRE, WHITE, text_path)
 
 OUT = Path(__file__).resolve().parent.parent / "sets" / "gamepad-flat"
 
 DISC = '<circle cx="36" cy="36" r="28.2"/>'
-# One outer corner is round, as the button is on the pad.
-BUMPER = {"lb": "M21 11.6h38a5 5 0 0 1 5 5v39a5 5 0 0 1 -5 5h-46a5 5 0 0 1 -5 -5v-31a13 13 0 0 1 13 -13z",
-          "rb": "M51 11.6h-38a5 5 0 0 0 -5 5v39a5 5 0 0 0 5 5h46a5 5 0 0 0 5 -5v-31a13 13 0 0 0 -13 -13z"}
-TRIGGER = {"lt": "M35 7.8h24.2a5 5 0 0 1 5 5v46.4a5 5 0 0 1 -5 5h-46.4a5 5 0 0 1 -5 -5v-24.2a27.2 27.2 0 0 1 27.2 -27.2z",
-           "rt": "M37 7.8h-24.2a5 5 0 0 0 -5 5v46.4a5 5 0 0 0 5 5h46.4a5 5 0 0 0 5 -5v-24.2a27.2 27.2 0 0 0 -27.2 -27.2z"}
 CROSS = ("M29 8h14a2.5 2.5 0 0 1 2.5 2.5v16h16a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1 -2.5 2.5h-16v16"
          "a2.5 2.5 0 0 1 -2.5 2.5h-14a2.5 2.5 0 0 1 -2.5 -2.5v-16h-16a2.5 2.5 0 0 1 -2.5 -2.5v-14"
          "a2.5 2.5 0 0 1 2.5 -2.5h16v-16a2.5 2.5 0 0 1 2.5 -2.5z")
@@ -67,8 +63,10 @@ def windows() -> str:
 
 def glyphs() -> dict[str, str]:
     out = {"face_" + name: cut(DISC, letters(name.upper(), 36, 26, 5)) for name in "abxy"}
-    out |= {name: cut(path(shape), letters(name.upper(), 36.5, 21, 4.8)) for name, shape in BUMPER.items()}
-    out |= {name: cut(path(shape), letters(name.upper(), 38, 21, 4.8)) for name, shape in TRIGGER.items()}
+    out |= {name: cut(path(shape), letters(name.upper(), BUMPER_CENTRE, SHOULDER_LETTERS, SHOULDER_WEIGHT))
+            for name, shape in BUMPER.items()}
+    out |= {name: cut(path(shape), letters(name.upper(), TRIGGER_CENTRE, SHOULDER_LETTERS, SHOULDER_WEIGHT))
+            for name, shape in TRIGGER.items()}
     out |= {"menu": cut(DISC, bars()), "view": cut(DISC, windows())}
     out |= {name: cut(path(CROSS), *('<path d="%s" fill="#000000"/>' % ARROW[lit] for lit in arms))
             for name, arms in DIRECTIONS.items()}
