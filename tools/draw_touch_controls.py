@@ -90,6 +90,21 @@ ACTIONS = {
     "kick": '<path d="M10 10 28 6l8 26 22-9q8-2 8 5v14L30 56q-9 3-12-6Z"/><path d="M12 64h34" fill="none"/>',
     "flame": '<path d="M38 5q2 12 11 21 9 10 9 21 0 19-22 19T14 47q0-11 8-18 1 7 6 9-2-19 10-33Z"/>'
              '<path d="M37 38q8 7 8 14 0 8-9 8t-9-8q0-6 5-9 1 4 4 5 0-5 1-10Z" fill="#101820" stroke="none"/>',
+    # A figure swinging on a line, and a small web to throw.
+    "web_swing": '<path d="M66 5 39 29" fill="none" stroke-width="9"/>'
+                 '<path d="M41 27 30 45 11 42M30 45 26 63" fill="none" stroke-width="15"/>'
+                 '<circle cx="24" cy="24" r="8"/>'
+                 '<path d="M66 5 39 29" fill="none" stroke="#F2F7FA" stroke-width="4"/>'
+                 '<path d="M41 27 30 45 11 42M30 45 26 63" fill="none" stroke="#F2F7FA" stroke-width="8"/>',
+    "web_shot": '<path d="M36 5L36 67M62.8 20.5L9.2 51.5M62.8 51.5L9.2 20.5M36 11Q43.8 22.6 57.7 '
+                '23.5Q51.5 36 57.7 48.5Q43.8 49.4 36 61Q28.3 49.4 14.3 48.5Q20.5 36 14.3 '
+                '23.5Q28.2 22.6 36 11ZM36 23Q40 29 47.3 29.5Q44.1 36 47.3 42.5Q40 43 36 49Q32 43 '
+                '24.7 42.5Q27.9 36 24.7 29.5Q32 29 36 23Z" fill="none" stroke-width="9"/>'
+                '<path d="M36 5L36 67M62.8 20.5L9.2 51.5M62.8 51.5L9.2 20.5M36 11Q43.8 22.6 57.7 '
+                '23.5Q51.5 36 57.7 48.5Q43.8 49.4 36 61Q28.3 49.4 14.3 48.5Q20.5 36 14.3 '
+                '23.5Q28.2 22.6 36 11ZM36 23Q40 29 47.3 29.5Q44.1 36 47.3 42.5Q40 43 36 49Q32 43 '
+                '24.7 42.5Q27.9 36 24.7 29.5Q32 29 36 23Z" fill="none" stroke="#F2F7FA" stroke-'
+                'width="3.5"/>',
     "swap": '<path d="M12 27a26 26 0 0 1 44-8l6-5v21H41l7-7a15 15 0 0 0-25 3Z"/>'
             '<path d="M60 45a26 26 0 0 1-44 8l-6 5V37h21l-7 7a15 15 0 0 0 25-3Z"/>',
     "lock_on": '<path d="M10 26V10h16M46 10h16v16M62 46v16H46M26 62H10V46" fill="none" stroke-width="13"/>'

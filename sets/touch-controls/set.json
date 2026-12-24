@@ -49,6 +49,8 @@
     "target",
     "turbo",
     "use",
-    "view"
+    "view",
+    "web_shot",
+    "web_swing"
   ]
 }
