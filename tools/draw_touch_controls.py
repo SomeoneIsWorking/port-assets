@@ -79,6 +79,17 @@ ACTIONS = {
     "target": '<path d="M36 12a24 24 0 1 0 .01 0ZM36 23a13 13 0 1 1-.01 0Z" fill-rule="evenodd"/>'
               '<path d="M31 5h10v14H31ZM31 53h10v14H31ZM5 31h14v10H5ZM53 31h14v10H53Z"/>'
               '<circle cx="36" cy="36" r="4"/>',
+    # A shooter's controls: a shot, a crouch, the next weapon, holding on to a target.
+    "fire": '<g transform="rotate(-45 36 36)"><path d="M9 25h12v22H9Z"/>'
+            '<path d="M25 25h18q17 2 22 11-5 9-22 11H25Z"/></g>',
+    "crouch": '<circle cx="42" cy="17" r="9"/>'
+              '<path d="M35 26 18 34v9l12 2-10 14h12l12-16-6-6 6-3 8 8 6-6-13-12Z"/>'
+              '<path d="M12 65h48" fill="none"/>',
+    "swap": '<path d="M12 27a26 26 0 0 1 44-8l6-5v21H41l7-7a15 15 0 0 0-25 3Z"/>'
+            '<path d="M60 45a26 26 0 0 1-44 8l-6 5V37h21l-7 7a15 15 0 0 0 25-3Z"/>',
+    "lock_on": '<path d="M10 26V10h16M46 10h16v16M62 46v16H46M26 62H10V46" fill="none" stroke-width="13"/>'
+               '<path d="M10 26V10h16M46 10h16v16M62 46v16H46M26 62H10V46" fill="none" stroke="#F2F7FA" '
+               'stroke-width="6"/><circle cx="36" cy="36" r="9"/>',
     "map": '<path d="m9 18 17-7 20 7 17-7v43l-17 7-20-7-17 7Z"/>'
            '<path d="M26 12v41M46 19v41" fill="none"/>',
     "bag": '<path d="M25 22v-4q0-9 11-9t11 9v4" fill="none" stroke-width="12"/>'
