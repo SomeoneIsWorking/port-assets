@@ -84,6 +84,10 @@ ACTIONS = {
             '<path d="M25 25h18q17 2 22 11-5 9-22 11H25Z"/></g>',
     # Crouch is the counterpart of jump; a drawn figure reads as anything but at a button's size.
     "crouch": '<path d="M36 50 16 29h13V9h14v20h13Z"/><path d="M12 62h48" fill="none"/>',
+    "grenade": '<path d="M29 18h13v9H29Z"/><path d="M42 13h7q7 0 9 8l3 13-6 2-4-12H42Z"/>'
+               '<path d="M35 27a18 18 0 1 0 .01 0Z"/><path d="M19 40h33M21 51h29M35 28v35" fill="none"/>'
+               '<circle cx="21" cy="17" r="7" fill="none" stroke-width="10"/>'
+               '<circle cx="21" cy="17" r="7" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     # A fighter's controls, and a flame.
     "punch": '<path d="M6 30h12v24H6Z"/><path d="M18 27q0-8 8-9h26q12 0 12 12v14q0 12-12 12H26q-8 0-8-8Z"/>'
              '<path d="M38 18v14M49 18v13" fill="none"/><path d="M20 32h30q7 0 7 6t-7 6H34"/>',
@@ -146,6 +150,15 @@ MARKS = {
     "shoulder_r1": "M13 52V20h10a8 8 0 0 1 0 16H13m10 0 8 16M44 27l7-7v32",
     "shoulder_l2": "M12 20v32h15M38 27q1-7 8-7t8 7q0 6-16 25h16",
     "shoulder_r2": "M11 52V20h10a8 8 0 0 1 0 16H11m10 0 8 16M38 27q1-7 8-7t8 7q0 6-16 25h16",
+    # The letters an Xbox controller's buttons carry, which PC games name in their menus.
+    "face_a": "M20 54 36 18 52 54M26 42h20",
+    "face_b": "M24 18v36h15a9.5 9.5 0 0 0 0-19H24h12a8.5 8.5 0 0 0 0-17Z",
+    "face_x": "M22 18 50 54M50 18 22 54",
+    "face_y": "M20 18 36 37 52 18M36 37v17",
+    "shoulder_lb": "M13 20v32h15M40 20v32h11a8 8 0 0 0 0-17H40h9a7.5 7.5 0 0 0 0-15Z",
+    "shoulder_rb": "M11 52V20h10a8 8 0 0 1 0 16H11m10 0 8 16M42 20v32h11a8 8 0 0 0 0-17H42h9a7.5 7.5 0 0 0 0-15Z",
+    "shoulder_lt": "M14 20v32h15M36 20h24M48 20v32",
+    "shoulder_rt": "M11 52V20h10a8 8 0 0 1 0 16H11m10 0 8 16M38 20h24M50 20v32",
     "start": "M24 18 52 36 24 54Z",
     "select": "M16 27h40v18H16Z",
 }
