@@ -55,6 +55,17 @@ ACTIONS = {
               '<path d="m39 16-18 24h13l-2 16 19-25H38Z" fill="#101820" stroke="none"/>',
     "pause": '<rect x="17" y="13" width="13" height="46" rx="3"/>'
              '<rect x="42" y="13" width="13" height="46" rx="3"/>',
+    # A dash: a figure at full sprint, with a short trail.
+    "dash": '<path d="M44 27 35 43 47 48 43 62M35 43 26 55 13 54M43 29 53 38 62 32M42 28 29 29 24 38" fill="none" stroke-width="13"/>'
+            '<path d="M44 27 35 43 47 48 43 62M35 43 26 55 13 54M43 29 53 38 62 32M42 28 29 29 24 38" fill="none" stroke="#F2F7FA" stroke-width="6"/>'
+            '<circle cx="50" cy="15" r="8"/>'
+            '<path d="M8 22h12M5 32h10M8 42h10" fill="none" stroke-width="9"/>'
+            '<path d="M8 22h12M5 32h10M8 42h10" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
+    # A dash jump: the jump's arrow and ground, leaping forward with the dash's trail.
+    "dash_jump": '<path d="M64 8 37 13 45 21 25 41 35 51 55 31 60 35Z"/>'
+                 '<path d="M7 20h16M5 32h13" fill="none" stroke-width="9"/>'
+                 '<path d="M7 20h16M5 32h13" fill="none" stroke="#F2F7FA" stroke-width="4"/>'
+                 '<path d="M14 63q22-14 44 0" fill="none" stroke-width="9"/><path d="M14 63q22-14 44 0" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     # Hold-to-fast-forward: two chevrons, the universal transport mark.
     "turbo": '<path d="M14 20 40 36 14 52Z"/><path d="M34 20 60 36 34 52Z"/>',
     # Hold-to-rewind: the same mark, mirrored.

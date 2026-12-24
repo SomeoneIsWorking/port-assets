@@ -10,6 +10,8 @@
     "charge",
     "confirm",
     "crouch",
+    "dash",
+    "dash_jump",
     "direction_down",
     "direction_left",
     "direction_right",
