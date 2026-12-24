@@ -82,9 +82,14 @@ ACTIONS = {
     # A shooter's controls: a shot, a crouch, the next weapon, holding on to a target.
     "fire": '<g transform="rotate(-45 36 36)"><path d="M9 25h12v22H9Z"/>'
             '<path d="M25 25h18q17 2 22 11-5 9-22 11H25Z"/></g>',
-    "crouch": '<circle cx="42" cy="17" r="9"/>'
-              '<path d="M35 26 18 34v9l12 2-10 14h12l12-16-6-6 6-3 8 8 6-6-13-12Z"/>'
-              '<path d="M12 65h48" fill="none"/>',
+    # Crouch is the counterpart of jump; a drawn figure reads as anything but at a button's size.
+    "crouch": '<path d="M36 50 16 29h13V9h14v20h13Z"/><path d="M12 62h48" fill="none"/>',
+    # A fighter's controls, and a flame.
+    "punch": '<path d="M6 30h12v24H6Z"/><path d="M18 27q0-8 8-9h26q12 0 12 12v14q0 12-12 12H26q-8 0-8-8Z"/>'
+             '<path d="M38 18v14M49 18v13" fill="none"/><path d="M20 32h30q7 0 7 6t-7 6H34"/>',
+    "kick": '<path d="M10 10 28 6l8 26 22-9q8-2 8 5v14L30 56q-9 3-12-6Z"/><path d="M12 64h34" fill="none"/>',
+    "flame": '<path d="M38 5q2 12 11 21 9 10 9 21 0 19-22 19T14 47q0-11 8-18 1 7 6 9-2-19 10-33Z"/>'
+             '<path d="M37 38q8 7 8 14 0 8-9 8t-9-8q0-6 5-9 1 4 4 5 0-5 1-10Z" fill="#101820" stroke="none"/>',
     "swap": '<path d="M12 27a26 26 0 0 1 44-8l6-5v21H41l7-7a15 15 0 0 0-25 3Z"/>'
             '<path d="M60 45a26 26 0 0 1-44 8l-6 5V37h21l-7 7a15 15 0 0 0 25-3Z"/>',
     "lock_on": '<path d="M10 26V10h16M46 10h16v16M62 46v16H46M26 62H10V46" fill="none" stroke-width="13"/>'
