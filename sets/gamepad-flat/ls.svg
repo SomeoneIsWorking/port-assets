@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+    <rect width="72" height="72" fill="#FFFFFF"/>
+    <circle cx="36" cy="36" r="22.6" fill="none" stroke="#000000" stroke-width="2.6"/>
+    <path d="M23.84 28L23.84 44M23.84 44L33.76 44M43.2 36A4 4 0 1 1 46.48 29.71M43.2 36A4 4 0 1 1 39.92 42.29" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <g fill="#FFFFFF" mask="url(#cut)"><circle cx="36" cy="36" r="28.2"/></g>
+</svg>

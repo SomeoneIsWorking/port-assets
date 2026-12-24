@@ -44,7 +44,9 @@ FAMILIES = {
         ["dpad", "dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
          "dpad_vertical", "dpad_all"],
         ["lb", "rb", "lt", "rt"],
-        ["face_a", "face_b", "face_x", "face_y", "menu", "view"],
+        ["face_a", "face_b", "face_x", "face_y", "menu", "view", "ls", "rs", "stick_l", "stick_r"],
+        ["ls_up", "ls_down", "ls_left", "ls_right", "ls_horizontal", "ls_vertical"],
+        ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal", "rs_vertical"],
     ],
     "gamepad-xbox360": [
         ["dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
