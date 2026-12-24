@@ -98,6 +98,12 @@ ACTIONS = {
             '<path d="M14 65h30" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     "flame": '<path d="M38 5q2 12 11 21 9 10 9 21 0 19-22 19T14 47q0-11 8-18 1 7 6 9-2-19 10-33Z"/>'
              '<path d="M37 38q8 7 8 14 0 8-9 8t-9-8q0-6 5-9 1 4 4 5 0-5 1-10Z" fill="#101820" stroke="none"/>',
+    # A charge head down: a horned head from above, both horns forward, with a short trail.
+    "charge": '<path d="M25 30Q22 8 42 7 58 7 68 21 54 17 46 20 39 23 40 31Z"/>'
+              '<path d="M25 42Q22 64 42 65 58 65 68 51 54 55 46 52 39 49 40 41Z"/>'
+              '<path d="M24 27h16q15 1 18 9-3 8-18 9H24Z"/>'
+              '<path d="M7 20h8M4 36h11M7 52h8" fill="none" stroke-width="9"/>'
+              '<path d="M7 20h8M4 36h11M7 52h8" fill="none" stroke="#F2F7FA" stroke-width="4"/>',
     # A figure swinging on a line, and a small web to throw.
     "web_swing": '<path d="M66 5 39 29" fill="none" stroke-width="9"/>'
                  '<path d="M41 27 30 45 11 42M30 45 26 63" fill="none" stroke-width="15"/>'
