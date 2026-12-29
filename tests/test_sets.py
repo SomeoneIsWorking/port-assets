@@ -58,6 +58,10 @@ FAMILIES = {
         ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal",
          "rs_vertical"],
     ],
+    "keyboard": [
+        ["arrow_up", "arrow_down", "arrow_left", "arrow_right"],
+        ["mouse_left", "mouse_middle", "mouse_right"],
+    ],
     "gamepad-picture": [
         ["dpad_up", "dpad_down", "dpad_left", "dpad_right"],
         ["ls", "ls_up", "ls_down", "ls_left", "ls_right"],

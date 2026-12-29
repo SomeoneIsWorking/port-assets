@@ -51,8 +51,9 @@ FACE_TOP, FACE_BOTTOM = "#F4F4F5", "#D8D8DA"
 EDGE, INK = "#3A3A3E", "#101014"
 
 
-def cap(width: int = 72, label: str | None = None) -> str:
-    """A key cap `width` units wide in a 72-unit-tall box, optionally labelled.
+def cap(width: int = 72, label: str | None = None, mark: str | None = None) -> str:
+    """A key cap `width` units wide in a 72-unit-tall box, optionally labelled,
+    or with a drawn `mark` for a key whose print is no letter.
 
     The cap is drawn as a face with a lighter top bevel, which is what makes it
     read as a KEY rather than as a plain box at small sizes -- the same reason
@@ -75,6 +76,8 @@ def cap(width: int = 72, label: str | None = None) -> str:
         # textLength keeps a long name inside the cap instead of overflowing it
         # invisibly, which is what an unconstrained <text> does when rasterised.
         body.append(_label_text(width, label, fit=width - 2 * LABEL_MARGIN))
+    if mark:
+        body.append(mark)
     return _svg(width, body)
 
 
@@ -114,6 +117,17 @@ def escape(text: str) -> str:
                 .replace(">", "&gt;"))
 
 
+# The arrow keys' marks. The typeface has no arrows, so they are drawn.
+ARROW = ('<path d="M36 19L54 38H42V54H30V38H18Z" fill="%s" '
+         'transform="rotate(%d 36 37)"/>')
+ARROWS = {"up": 0, "right": 90, "down": 180, "left": 270}
+
+
+def arrow(direction: str) -> str:
+    """The arrow key of a direction."""
+    return cap(mark=ARROW % (INK, ARROWS[direction]))
+
+
 # The mouse's body in the 72-unit box, and the part of it each button is.
 MOUSE_BUTTONS = {
     "left": '<path d="M18 30V24A18 18 0 0 1 36 6V30Z" fill="%s"/>' % INK,
@@ -143,12 +157,12 @@ def mouse(button: str) -> str:
 
 def build() -> dict[str, str]:
     """The checked-in files: the blanks, in the three widths a prompt needs,
-    and the mouse's three buttons."""
+    the arrow keys and the mouse's three buttons."""
     return {
         "cap": cap(72),
         "cap_wide": cap(120),
         "cap_extra_wide": cap(180),
-    } | {"mouse_" + button: mouse(button) for button in MOUSE_BUTTONS}
+    } | {"arrow_" + way: arrow(way) for way in ARROWS} | {"mouse_" + button: mouse(button) for button in MOUSE_BUTTONS}
 
 
 def main() -> int:
@@ -193,7 +207,7 @@ def main() -> int:
 
     (OUT / "set.json").write_text(
         '{\n  "name": "keyboard",\n'
-        '  "description": "Keyboard key caps and mouse buttons. A key\'s LABEL is composited by the '
+        '  "description": "Keyboard key caps, the arrow keys and mouse buttons. A key\'s LABEL is composited by the '
         'consumer, not baked in -- see tools/draw_keyboard.py --label.",\n'
         '  "authored_by": "tools/draw_keyboard.py",\n'
         '  "glyphs": [%s]\n}\n'
