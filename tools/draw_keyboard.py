@@ -73,9 +73,10 @@ def cap(width: int = 72, label: str | None = None, mark: str | None = None) -> s
         'fill="#FFFFFF" fill-opacity="0.6"/>' % (inner - 12),
     ]
     if label:
-        # textLength keeps a long name inside the cap instead of overflowing it
-        # invisibly, which is what an unconstrained <text> does when rasterised.
-        body.append(_label_text(width, label, fit=width - 2 * LABEL_MARGIN))
+        # In a cap too narrow for it a name is squeezed instead of overflowing
+        # invisibly; anywhere else the letters keep their proportions.
+        fits = width >= label_width(label)
+        body.append(_label_text(width, label, fit=0 if fits else width - 2 * LABEL_MARGIN))
     if mark:
         body.append(mark)
     return _svg(width, body)
