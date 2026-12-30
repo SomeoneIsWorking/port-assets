@@ -30,11 +30,13 @@ import port_assets                                              # noqa: E402
 SMALLEST = 18          # xmen2's font-atlas cell; the tightest consumer so far
 MIN_INK = 0.04         # fraction of the cell that must be opaque
 FONT_INDEPENDENT_SETS = {"gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
-                         "gamepad-steamdeck", "gamepad-xbox360", "touch-controls"}
+                         "gamepad-steamdeck", "gamepad-xbox360", "stone-keyboard",
+                         "touch-controls"}
 
 # Layers laid over a picture, which are never a cell of their own: they are
-# checked at the smallest width the picture is drawn at, for some ink each.
-LAYER_SETS = {"gamepad-picture": 240}
+# checked at the smallest width the picture is drawn at, for some ink each. So are
+# a keyboard's pieces, some of them far wider than tall.
+LAYER_SETS = {"gamepad-picture": 240, "stone-keyboard": 60}
 MIN_LAYER_INK = 0.002
 
 # Sets of glyphs that a player must be able to TELL APART. Membership is

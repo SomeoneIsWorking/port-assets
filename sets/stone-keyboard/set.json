@@ -1,0 +1,25 @@
+{
+  "name": "stone-keyboard",
+  "description": "An on-screen keyboard in stone: its panel, keys, pages, buttons, the name's plate and the cursor",
+  "authored_by": "tools/draw_stone_keyboard.py",
+  "glyphs": [
+    "arrow",
+    "button_cancel",
+    "button_ok",
+    "corner_bottom_left",
+    "corner_bottom_right",
+    "corner_top_left",
+    "corner_top_right",
+    "key",
+    "key_caps",
+    "key_delete",
+    "key_shift",
+    "key_space",
+    "letter",
+    "letter_lit",
+    "name_plate",
+    "page",
+    "panel",
+    "space"
+  ]
+}
