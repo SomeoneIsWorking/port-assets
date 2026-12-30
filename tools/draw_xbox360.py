@@ -154,23 +154,6 @@ def shoulder(name: str) -> str:
 
 
 # ---- menu buttons --------------------------------------------------------
-def start() -> str:
-    return svg(
-        '<circle cx="36" cy="36" r="30" fill="%s" stroke="%s" stroke-width="6"/>'
-        % (LIGHT, DARK),
-        '<g fill="%s"><rect x="18" y="25" width="36" height="9" rx="4"/>'
-        '<rect x="18" y="40" width="36" height="9" rx="4"/></g>' % DARK)
-
-
-def back() -> str:
-    return svg(
-        '<circle cx="36" cy="36" r="30" fill="%s" stroke="%s" stroke-width="6"/>'
-        % (LIGHT, DARK),
-        '<path d="M46 20 L26 36 L46 52 z" fill="%s"/>' % DARK,
-        '<rect x="18" y="20" width="7" height="32" rx="3" fill="%s"/>' % DARK)
-
-
-# The names newer Xbox pads print on the same two buttons.
 def menu() -> str:
     return svg(
         '<circle cx="36" cy="36" r="30" fill="%s" stroke="%s" stroke-width="6"/>'
@@ -310,11 +293,9 @@ def build() -> dict[str, str]:
         out["face_" + letter] = face(letter)
     for name in ("lb", "rb", "lt", "rt"):
         out[name] = shoulder(name)
-    out["start"] = start()
-    out["back"] = back()
+    out["start"] = out["menu"] = menu()
+    out["back"] = out["view"] = view()
     out["guide"] = guide()
-    out["menu"] = menu()
-    out["view"] = view()
     out["stick"] = stick_cap("")
     out["stick_l"] = stick_cap("L")
     out["stick_r"] = stick_cap("R")

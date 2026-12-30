@@ -65,6 +65,7 @@ FAMILIES = {
          "dpad_vertical"],
         ["lb", "rb", "lt", "rt"],
         ["face_a", "face_b", "face_x", "face_y"],
+        ["start", "back", "guide"],
         ["ls_up", "ls_down", "ls_left", "ls_right", "ls_horizontal",
          "ls_vertical"],
         ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal",
