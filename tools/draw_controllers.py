@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Draws the controllers set: the front of the controllers players own, each told apart by its shape and colours.
 
-Writes sets/controllers/*.svg and set.json. The drawings are simplified by hand and carry no logo.
+Writes sets/controllers/*.svg and set.json. None carries a logo. The Xbox, PlayStation and Switch Pro ones are the
+drawings of tools/controllers (its LICENSE) without theirs; the others are drawn here to match.
 """
 
 import argparse
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "sets" / "controllers"
-INK = "#1B1B20"
+INK = "#172129"
 # The body of a controller and its shaded parts: these two only there, so that a program can swap them for another
 # colour of the same controller. A dark controller has a pair of its own.
 BODY, BODY_SHADE = "#F1F2F4", "#D3D5DB"
@@ -32,7 +34,7 @@ def svg(*body: str) -> str:
     )
 
 
-def path(d: str, fill: str, stroke: str = INK, width: float = 2, more: str = "") -> str:
+def path(d: str, fill: str, stroke: str = INK, width: float = 0.8, more: str = "") -> str:
     return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" {more}/>'.replace(" />", "/>")
 
 
@@ -53,10 +55,10 @@ def both(line: str) -> list[str]:
 def stick(at: Point, r: float, well: str, ring: str, cap: str, dish: str) -> list[str]:
     x, y = at
     return [
-        circle(at, r, well, INK),
-        circle((x, y + r * 0.05), r * 0.82, ring),
-        circle((x, y - r * 0.05), r * 0.74, cap),
-        circle((x, y - r * 0.05), r * 0.5, dish),
+        circle((x, y + r * 0.03), r, well, "#546169", 0.6),
+        circle(at, r * 0.84, ring),
+        circle((x, y - r * 0.03), r * 0.76, cap, "#748189", 0.5),
+        circle((x, y - r * 0.03), r * 0.63, dish, INK, 0.8),
     ]
 
 
@@ -66,7 +68,7 @@ def cross(at: Point, arm: float, half: float, fill: str, stroke: str = INK) -> s
         f"M{x - half:g} {y - arm:g} h{2 * half:g} v{arm - half:g} h{arm - half:g} v{2 * half:g} h{half - arm:g} "
         f"v{arm - half:g} h{-2 * half:g} v{half - arm:g} h{half - arm:g} v{-2 * half:g} h{arm - half:g} Z"
     )
-    return path(d, fill, stroke, 1.5)
+    return path(d, fill, stroke, 0.6)
 
 
 LETTERS = {
@@ -81,109 +83,104 @@ LETTERS = {
 
 
 def faces(
-    at: Point, apart: float, r: float, names: str, inks: tuple[str, str, str, str], cap: str, edge: str = "none"
+    at: Point, apart: float, r: float, names: str, inks: tuple[str, str, str, str], cap: str, edge: str = "#657179"
 ) -> list[str]:
     """The four buttons, `names` and `inks` from the top clockwise."""
     x, y = at
     spots = ((x, y - apart), (x + apart, y), (x, y + apart), (x - apart, y))
     lines = []
     for spot, name, ink in zip(spots, names.split(), inks, strict=True):
-        lines.append(circle(spot, r, cap, edge, 1.2))
+        lines.append(circle(spot, r, cap, edge, 0.5))
         lines.append(
             f'<path transform="translate({spot[0]:g} {spot[1]:g}) scale({r / 9.2:.3g})" d="{LETTERS[name]}" '
-            f'fill="none" stroke="{ink}" stroke-width="2"/>'
+            f'fill="none" stroke="{ink}" stroke-width="1.3"/>'
         )
     return lines
 
 
-def xbox() -> str:
-    white, shade = BODY, BODY_SHADE
-    dark, cap, dish = "#26262B", "#4A4B52", "#5E6068"
-    body = (
-        "M128 68 C112 68 100 68 88 67 C68 65 45 67 33 87 C21 108 10 152 6 186 C3 215 12 231 29 231 "
-        "C45 231 53 216 61 202 C69 187 78 180 94 180 H162 C178 180 187 187 195 202 C203 216 211 231 227 231 "
-        "C244 231 253 215 250 186 C246 152 235 108 223 87 C211 67 188 65 168 67 C156 68 144 68 128 68 Z"
+SOURCES = Path(__file__).resolve().parent / "controllers"
+SVG = "http://www.w3.org/2000/svg"
+HREF = "{http://www.w3.org/1999/xlink}href"
+
+
+def expanded(node: ET.Element, shapes: dict[str, ET.Element]) -> ET.Element:
+    """`node` with every `use` made the shape it names, for programs whose SVG reader knows none."""
+    if node.tag == f"{{{SVG}}}use":
+        group = ET.Element(f"{{{SVG}}}g", {key: value for key, value in node.attrib.items() if key != HREF})
+        group.append(expanded(shapes[node.attrib[HREF].removeprefix("#")], shapes))
+        return group
+    copy = ET.Element(node.tag, {key: value for key, value in node.attrib.items() if key != "id"})
+    copy.extend(expanded(child, shapes) for child in node)
+    return copy
+
+
+def adopted(
+    name: str, body: tuple[str, str], fill: str, painted: tuple[str, ...], replaced: dict[str, str | None]
+) -> str:
+    """`tools/controllers/<name>.svg` in the set's box. The paths starting with one of `painted` take `body` as their
+    gradient instead of `fill`; the groups `replaced` names, which hold a logo, become the shape given or go."""
+    ET.register_namespace("", SVG)
+    root = ET.parse(SOURCES / f"{name}.svg").getroot()
+    shapes = {node.attrib["id"]: node for node in root.iter() if "id" in node.attrib}
+    for node in root.iter(f"{{{SVG}}}path"):
+        if node.attrib["d"].startswith(painted):
+            assert node.attrib["fill"] == f"url(#{fill})"
+            node.attrib["fill"] = "url(#body)"
+    for group, shape in replaced.items():
+        held = shapes[group]
+        kept = {"transform": held.attrib["transform"]}
+        held.clear()
+        held.attrib.update(kept)
+        if shape is not None:
+            held.append(ET.fromstring(shape.replace("<circle", f'<circle xmlns="{SVG}"')))
+    gradients = "".join(
+        ET.tostring(node, encoding="unicode").replace(f' xmlns="{SVG}"', "").strip()
+        for node in root.iter()
+        if node.tag.endswith("Gradient")
     )
-    grip = "M7.5 180 C4 213 12 229.5 29 229.5 C44 229.5 52 215 60 201 C64 193 69 187 75 183.5 C52 186 40 206 25 206 C14 206 8.5 195 7.5 180 Z"
+    drawing = ET.tostring(expanded(shapes["controller"], shapes), encoding="unicode")
+    drawing = drawing.replace(f' xmlns="{SVG}"', "")
+    height = float(root.attrib["height"]) * 0.32
     return svg(
-        *both(path("M31 92 C38 70 56 58 79 57.5 C90 57.3 96 59 99 63 L101 69 L70 76 Z", "#3A3B41")),
-        path(body, white),
-        *both(path(grip, shade, "none", 0)),
-        path("M92 68 C96 79 101 85 112 85 H144 C155 85 160 79 164 68 Z", "#2B2C31"),
-        circle((128, 76), 5.6, "#FFFFFF"),
-        *stick((61, 101), 20, shade, dark, cap, dish),
-        *stick((160, 134), 20, shade, dark, cap, dish),
-        circle((96, 134), 20, shade, INK),
-        cross((96, 134), 15, 5.2, "#33343A"),
-        *faces((193, 101), 17, 9.2, "Y B A X", ("#F6C83A", "#FF5F55", "#7ED957", "#5AA9FF"), dark),
-        circle((108, 101), 6, dark),
-        circle((148, 101), 6, dark),
-        '<path d="M105.1 100.1 h3.8 v3.8 h-3.8 z M107.1 98.1 h3.8 v3.8 M145 98.2 h6 m-6 2.8 h6 m-6 2.8 h6" '
-        'fill="none" stroke="#F0F0F2" stroke-width="1.1"/>',
-        pill((128, 111), 11, 5, dark),
+        f"<defs>{' '.join(gradients.split())}{body_gradient(body)}</defs>",
+        f'<g transform="matrix(.32 0 0 .32 0 {54 + (180 - height) / 2:g})" stroke-linejoin="miter" stroke-linecap="butt">',
+        " ".join(drawing.split()),
+        "</g>",
     )
+
+
+def body_gradient(colours: tuple[str, str]) -> str:
+    return (
+        f'<linearGradient id="body" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="{colours[0]}"/>'
+        f'<stop offset="1" stop-color="{colours[1]}"/></linearGradient>'
+    )
+
+
+def xbox() -> str:
+    light = '<circle r="24" fill="#FFFFFF" stroke="#748087" stroke-width="1.2"/>'
+    return adopted("xbox", (BODY, BODY_SHADE), "face", ("M180 47C231 38",), {"xbox-button": light})
 
 
 def playstation() -> str:
-    white, shade = BODY, "#D6D9E0"
-    black, cap, dish, grey = "#232328", "#3D3E45", "#50525B", "#7D818C"
-    body = (
-        "M128 71 H176 C187 62 212 61 221 74 C234 94 246 140 250 180 C252 213 243 231 227 231 "
-        "C212 231 204 216 197 199 C191 184 185 177 172 177 H84 C71 177 65 184 59 199 C52 216 44 231 29 231 "
-        "C13 231 4 213 6 180 C10 140 22 94 35 74 C44 61 69 62 80 71 Z"
-    )
-    middle = (
-        "M88 116 C76 116 70 126 66 143 C62 160 60 178 59.5 197 C65 184 71 177 84 177 H172 C185 177 191 184 196.5 197 "
-        "C196 178 194 160 190 143 C186 126 180 116 168 116 Z"
-    )
-    lozenge = "M-5 -14.5 Q-5 -17 -2.5 -17 H2.5 Q5 -17 5 -14.5 V-9 L0 -4 L-5 -9 Z"
-    return svg(
-        *both(path("M37 74 C42 59 68 56 80 65 L82 72 L60 78 Z", "#3A3B41")),
-        path(body, white),
-        path(middle, black, "none", 0),
-        path("M82 71.5 H174 L169 112 Q168 120 160 120 H96 Q88 120 87 112 Z", white, "#A7ABB6", 1.5),
-        *both('<path d="M81.4 78 L85.6 113" fill="none" stroke="#4DB2FF" stroke-width="2.4"/>'),
-        *(
-            f'<path transform="translate(54 105) rotate({turn})" d="{lozenge}" fill="{shade}" stroke="#A7ABB6" stroke-width="1.2"/>'
-            for turn in (0, 90, 180, 270)
-        ),
-        *faces((202, 105), 15.5, 8.4, "triangle circle X square", (grey, grey, grey, grey), white, "#A7ABB6"),
-        *both(pill((72.5, 85), 4, 9, shade, "#A7ABB6")),
-        *stick((93, 146), 18.5, "#17171B", "#0E0E11", cap, dish),
-        *stick((163, 146), 18.5, "#17171B", "#0E0E11", cap, dish),
-        circle((128, 144), 5, "#5B5E68"),
-        pill((128, 157), 11, 4, "#5B5E68"),
+    button = '<circle r="19" fill="#59666f" stroke="#63717b" stroke-width="1.2"/>'
+    return adopted(
+        "playstation", (BODY, BODY_SHADE), "white", ("M133 53C166 43", "M262 42Q400 33"), {"ps-button": button}
     )
 
 
 def switch_pro() -> str:
-    dark, grip, well = DARK_BODY, DARK_SHADE, "#2F3036"
-    cap, dish, light = "#5C5F69", "#6E717C", "#E8E9EC"
-    body = (
-        "M128 66 C108 66 92 64 76 64 C52 64 36 76 28 98 C16 130 8 164 6 190 C4 216 13 231 28 231 "
-        "C42 231 50 220 58 206 C66 192 74 186 90 186 H166 C182 186 190 192 198 206 C206 220 214 231 228 231 "
-        "C243 231 252 216 250 190 C248 164 240 130 228 98 C220 76 204 64 180 64 C164 64 148 66 128 66 Z"
-    )
-    side = "M25 107 C15 134 8.5 165 7 190 C5 215 13.5 230 28 230 C41 230 49 219 57 205.5 C46 170 44 140 25 107 Z"
-    return svg(
-        *both(path("M32 88 C40 68 56 58 78 57.5 C88 57.5 94 60 97 65 L70 74 Z", "#26272C")),
-        path(body, dark),
-        *both(path(side, grip, "none", 0)),
-        *stick((62, 104), 19.5, well, "#17171B", cap, dish),
-        *stick((158, 138), 19.5, well, "#17171B", cap, dish),
-        cross((98, 138), 15, 5.2, "#26272C"),
-        *faces((194, 104), 17, 9.2, "X A B Y", (light, light, light, light), "#26272C"),
-        '<path d="M95 84 h8 M157 84 h8 M161 80 v8" fill="none" stroke="#E8E9EC" stroke-width="2.4"/>',
-        '<rect x="107.5" y="99.5" width="9" height="9" rx="2" fill="#26272C"/>',
-        circle((112, 104), 2.4, light),
-        circle((144, 104), 5.4, "#26272C"),
-        circle((144, 104), 3, "none", light, 1.3),
+    return adopted(
+        "switch_pro",
+        (DARK_BODY, DARK_SHADE),
+        "face",
+        ("M153 57C218 34 300 40 400 39C500 40 582 34 647 57C696 75 716",),
+        {"switch-mark": None},
     )
 
 
 def rog_ally() -> str:
-    white, shade, line = BODY, BODY_SHADE, "#A9AEBA"
-    dark, cap, dish = "#26262B", "#3F4047", "#53555E"
+    line, well, ring = "#A4AFBA", "#202A31", "#141E25"
+    dark, cap, dish = "#303A41", "#536169", "#38444C"
     body = (
         "M30 90 H226 C238 90 245 97 247 108 C251 124 254 146 253 164 C252 184 243 199 230 199 C222 199 214 196 204 195 "
         "H52 C42 196 34 199 26 199 C13 199 4 184 3 164 C2 146 5 124 9 108 C11 97 18 90 30 90 Z"
@@ -195,20 +192,21 @@ def rog_ally() -> str:
         for column in range(4)
     )
     return svg(
-        *both(path("M19 95 C22 87 30 84 40 84 H54 L57 91 H26 Z", "#3A3B41")),
-        path(body, white),
-        *both(path(grip, shade, "none", 0)),
-        *both(path("M4 143 L26 178 Q33 189 46 194.5", "none", line, 1.4)),
+        f"<defs>{body_gradient((BODY, BODY_SHADE))}</defs>",
+        *both(path("M19 95 C22 87 30 84 40 84 H54 L57 91 H26 Z", "#2C353B")),
+        path(body, "url(#body)"),
+        *both(path(grip, "#172129", "none", 0, 'fill-opacity=".1"')),
+        *both(path("M4 143 L26 178 Q33 189 46 194.5", "none", line, 0.8)),
         '<rect x="56" y="93.5" width="144" height="98" rx="3" fill="#101014" stroke="#1B1B20" stroke-width="1.5"/>',
         '<defs><linearGradient id="screen" gradientUnits="userSpaceOnUse" x1="61" y1="104" x2="195" y2="180"><stop offset="0" stop-color="#3B2A78"/>'
         '<stop offset="1" stop-color="#7A4DF0"/></linearGradient></defs>',
         '<rect x="61" y="104" width="134" height="76" rx="1.5" fill="url(#screen)"/>',
         '<path d="M61 170 L127 104 H160 L84 180 H61 Z" fill="#FFFFFF" fill-opacity=".08"/>',
         circle((25, 112), 13.6, "none", "#48D6FF", 2),
-        *stick((25, 112), 11.8, shade, dark, cap, dish),
+        *stick((25, 112), 11.8, well, ring, cap, dish),
         circle((217.5, 138), 13.6, "none", "#FF5FC4", 2),
-        *stick((217.5, 138), 11.8, shade, dark, cap, dish),
-        circle((38.5, 138), 11.6, shade, line),
+        *stick((217.5, 138), 11.8, well, ring, cap, dish),
+        circle((38.5, 138), 11.6, well, line, 0.6),
         cross((38.5, 138), 9, 3.2, dark),
         *faces((231, 111), 9, 5.2, "Y B A X", ("#F6C83A", "#FF5F55", "#7ED957", "#5AA9FF"), dark),
         *both(pill((49.5, 105), 5, 7.6, dark)),
@@ -219,7 +217,7 @@ def rog_ally() -> str:
 
 def joy_cons() -> str:
     """The two halves side by side, as they are held together."""
-    dark, cap, dish = "#26262B", "#4A4B52", "#5E6068"
+    dark, well, ring, cap, dish = "#303A41", "#202A31", "#141E25", "#536169", "#38444C"
     left = "M112 62 H92 C70 62 58 76 58 98 V190 C58 212 70 226 92 226 H112 Z"
     right = "M144 62 H164 C186 62 198 76 198 98 V190 C198 212 186 226 164 226 H144 Z"
     lone = ((85, 146), (97, 158), (85, 170), (73, 158))
@@ -228,10 +226,10 @@ def joy_cons() -> str:
         path("M100 60 H116 V228 H100 Z M140 60 H156 V228 H140 Z", "#3A3B41"),
         path(left, "#2FB4E0"),
         path(right, "#F2564B"),
-        *stick((85, 104), 17, "#1F1F24", dark, cap, dish),
-        *(circle(at, 6.4, dark) for at in lone),
+        *stick((85, 104), 17, well, ring, cap, dish),
+        *(circle(at, 6.4, dark, "#657179", 0.5) for at in lone),
         *faces(faces_at, 12, 6.6, "X A B Y", ("#E8E9EC",) * 4, dark),
-        *stick((171, 158), 17, "#1F1F24", dark, cap, dish),
+        *stick((171, 158), 17, well, ring, cap, dish),
         '<path d="M96 74 h8 M152 74 h8 M156 70 v8" fill="none" stroke="#1F1F24" stroke-width="2.6"/>',
         '<rect x="94" y="187" width="8" height="8" rx="1.6" fill="#26262B"/>',
         circle((158, 191), 4.6, dark),

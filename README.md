@@ -101,7 +101,8 @@ eyeballed against them. `--check` is the ratchet that keeps the two in step.
 
 ## Licence and what the art is not
 
-MIT — see `LICENSE`. **Every glyph here is drawn from scratch**, in
+MIT — see `LICENSE`. **Every glyph here is drawn from scratch**, except the Xbox, PlayStation and Switch Pro
+controllers of `sets/controllers`, made from the MIT-licensed drawings in `tools/controllers` (its `LICENSE`), in
 `tools/draw_*.py`, and no console manufacturer's art is copied, traced or
 shipped. That is deliberate and it is the reason the sets exist: the obvious
 source for button prompts is a console build's own font atlas, and using one
