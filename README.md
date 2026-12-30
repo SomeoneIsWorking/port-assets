@@ -11,6 +11,7 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 | Set | What it is |
 |---|---|
 | `sets/console-frames` | A whole picture for an old console's game on a tall screen: a clear 4:3 screen the game shows through (its rectangle is in `tools/draw_console_frames.py`) in a television, with the console under it, as SVG and as a PNG for a consumer that downloads one. `front_loader_portrait` is a grey front-loading console of the eighties, without a maker's name or logo. |
+| `sets/controllers` | The front of the controllers players own, in colour: `xbox`, `playstation`, `switch_pro` and the handheld `rog_ally`, all in one 256 by 180 box, for a list that shows which one is which (100 pixels and up). |
 | `sets/devices` | Generic keyboard and gamepad silhouettes for device indicators and mapping-column headers. `gamepad_picture` is an Xbox controller in colour, for a menu that shows the pad itself (64 pixels and up); `gamepad_front` is one seen level, in flat greys with thin lines, for a help page that points at its buttons (128 pixels and up), and `gamepad_flat` its white silhouette. |
 | `sets/gamepad-flat` | Xbox buttons as one white shape with the mark cut out: face buttons, bumpers, triggers, Menu, View, the d-pad with its lit directions, and the sticks (to push, to click, each direction and each axis). For a game that tints its own prompts. |
 | `sets/gamepad-picture` | A shaded controller from the front, for a page that shows which button does what (240 pixels wide and up): `gamepad` is the whole pad, and each other file is one button, trigger or direction lit, on the same viewBox, to lay over it. |
@@ -24,7 +25,7 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 
 ```python
 import port_assets
-port_assets.sets()                             # ['console-frames', 'devices', 'gamepad-flat', 'gamepad-picture', 'gamepad-playstation', 'gamepad-xbox360', 'hud', 'keyboard', 'touch-controls']
+port_assets.sets()                             # ['console-frames', 'controllers', 'devices', 'gamepad-flat', 'gamepad-picture', 'gamepad-playstation', 'gamepad-xbox360', 'hud', 'keyboard', 'touch-controls']
 port_assets.names('gamepad-xbox360')           # every glyph, checked against the files
 port_assets.path('gamepad-xbox360', 'dpad_up') # -> .../dpad_up.svg
 port_assets.path('devices', 'keyboard')         # generic device indicator
@@ -87,6 +88,7 @@ python3 tools/sheet.py gamepad-xbox360 --size 48  # and at a HUD size
 python3 tools/draw_xbox360.py --check             # the SVGs match their author script
 python3 tools/draw_playstation.py --check         # so do the PlayStation ones
 python3 tools/draw_flat_prompts.py --check         # and the one-colour ones
+python3 tools/draw_controllers.py --check          # the controllers do too
 python3 tools/draw_devices.py --check              # the device silhouettes do too
 python3 tools/draw_touch_controls.py --check       # touch direction buttons stay consistent
 ```
