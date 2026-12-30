@@ -142,16 +142,19 @@ def adopted(
     drawing = drawing.replace(f' xmlns="{SVG}"', "")
     height = float(root.attrib["height"]) * 0.32
     return svg(
-        f"<defs>{' '.join(gradients.split())}{body_gradient(body)}</defs>",
+        f"<defs>{' '.join(gradients.split())}{body_gradient(body, (240, 120, 520, 560))}</defs>",
         f'<g transform="matrix(.32 0 0 .32 0 {54 + (180 - height) / 2:g})" stroke-linejoin="miter" stroke-linecap="butt">',
         " ".join(drawing.split()),
         "</g>",
     )
 
 
-def body_gradient(colours: tuple[str, str]) -> str:
+def body_gradient(colours: tuple[str, str], line: tuple[int, int, int, int]) -> str:
+    """Along `line` in the drawing's own units: nanosvg shades no gradient given in shares of its shape."""
+    x1, y1, x2, y2 = line
     return (
-        f'<linearGradient id="body" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="{colours[0]}"/>'
+        f'<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
+        f'<stop offset="0" stop-color="{colours[0]}"/>'
         f'<stop offset="1" stop-color="{colours[1]}"/></linearGradient>'
     )
 
@@ -192,7 +195,7 @@ def rog_ally() -> str:
         for column in range(4)
     )
     return svg(
-        f"<defs>{body_gradient((BODY, BODY_SHADE))}</defs>",
+        f"<defs>{body_gradient((BODY, BODY_SHADE), (100, 100, 170, 205))}</defs>",
         *both(path("M19 95 C22 87 30 84 40 84 H54 L57 91 H26 Z", "#2C353B")),
         path(body, "url(#body)"),
         *both(path(grip, "#172129", "none", 0, 'fill-opacity=".1"')),
