@@ -137,8 +137,8 @@ MOUSE_BUTTONS = {
 }
 
 
-def mouse(button: str) -> str:
-    """A mouse with one button inked: the prompt for that button.
+def mouse(button: str = "") -> str:
+    """A mouse with one button inked: the prompt for that button, or with none, for moving it.
 
     Drawn in the cap's colours so it sits beside key caps as one family."""
     body = [
@@ -150,7 +150,7 @@ def mouse(button: str) -> str:
         '</defs>',
         '<rect x="18" y="6" width="36" height="60" rx="18" ry="18" '
         'fill="url(#cap)" stroke="%s" stroke-width="5"/>' % EDGE,
-        MOUSE_BUTTONS[button],
+        *([MOUSE_BUTTONS[button]] if button else []),
         '<path d="M18 30H54M36 6V30" fill="none" stroke="%s" stroke-width="3"/>' % EDGE,
     ]
     return _svg(CAP_UNITS, body)
@@ -158,12 +158,12 @@ def mouse(button: str) -> str:
 
 def build() -> dict[str, str]:
     """The checked-in files: the blanks, in the three widths a prompt needs,
-    the arrow keys and the mouse's three buttons."""
+    the arrow keys, the mouse's three buttons and the mouse itself."""
     return {
         "cap": cap(72),
         "cap_wide": cap(120),
         "cap_extra_wide": cap(180),
-    } | {"arrow_" + way: arrow(way) for way in ARROWS} | {"mouse_" + button: mouse(button) for button in MOUSE_BUTTONS}
+    } | {"arrow_" + way: arrow(way) for way in ARROWS} | {"mouse_" + button: mouse(button) for button in MOUSE_BUTTONS} | {"mouse": mouse()}
 
 
 def main() -> int:
