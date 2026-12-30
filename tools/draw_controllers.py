@@ -10,6 +10,10 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "sets" / "controllers"
 INK = "#1B1B20"
+# The body of a controller and its shaded parts: these two only there, so that a program can swap them for another
+# colour of the same controller. A dark controller has a pair of its own.
+BODY, BODY_SHADE = "#F1F2F4", "#D3D5DB"
+DARK_BODY, DARK_SHADE = "#44464E", "#2A2B30"
 MIRROR = 'transform="matrix(-1 0 0 1 256 0)"'
 Point = tuple[float, float]
 
@@ -93,7 +97,7 @@ def faces(
 
 
 def xbox() -> str:
-    white, shade = "#F1F2F4", "#D3D5DB"
+    white, shade = BODY, BODY_SHADE
     dark, cap, dish = "#26262B", "#4A4B52", "#5E6068"
     body = (
         "M128 68 C112 68 100 68 88 67 C68 65 45 67 33 87 C21 108 10 152 6 186 C3 215 12 231 29 231 "
@@ -121,7 +125,7 @@ def xbox() -> str:
 
 
 def playstation() -> str:
-    white, shade = "#F4F5F7", "#D5D8DF"
+    white, shade = BODY, "#D6D9E0"
     black, cap, dish, grey = "#232328", "#3D3E45", "#50525B", "#7D818C"
     body = (
         "M128 71 H176 C187 62 212 61 221 74 C234 94 246 140 250 180 C252 213 243 231 227 231 "
@@ -153,7 +157,7 @@ def playstation() -> str:
 
 
 def switch_pro() -> str:
-    dark, grip, well = "#44464E", "#2A2B30", "#2F3036"
+    dark, grip, well = DARK_BODY, DARK_SHADE, "#2F3036"
     cap, dish, light = "#5C5F69", "#6E717C", "#E8E9EC"
     body = (
         "M128 66 C108 66 92 64 76 64 C52 64 36 76 28 98 C16 130 8 164 6 190 C4 216 13 231 28 231 "
@@ -178,7 +182,7 @@ def switch_pro() -> str:
 
 
 def rog_ally() -> str:
-    white, shade, line = "#F1F2F5", "#D5D8DF", "#A9AEBA"
+    white, shade, line = BODY, BODY_SHADE, "#A9AEBA"
     dark, cap, dish = "#26262B", "#3F4047", "#53555E"
     body = (
         "M30 90 H226 C238 90 245 97 247 108 C251 124 254 146 253 164 C252 184 243 199 230 199 C222 199 214 196 204 195 "
@@ -196,7 +200,7 @@ def rog_ally() -> str:
         *both(path(grip, shade, "none", 0)),
         *both(path("M4 143 L26 178 Q33 189 46 194.5", "none", line, 1.4)),
         '<rect x="56" y="93.5" width="144" height="98" rx="3" fill="#101014" stroke="#1B1B20" stroke-width="1.5"/>',
-        '<defs><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2A78"/>'
+        '<defs><linearGradient id="screen" gradientUnits="userSpaceOnUse" x1="61" y1="104" x2="195" y2="180"><stop offset="0" stop-color="#3B2A78"/>'
         '<stop offset="1" stop-color="#7A4DF0"/></linearGradient></defs>',
         '<rect x="61" y="104" width="134" height="76" rx="1.5" fill="url(#screen)"/>',
         '<path d="M61 170 L127 104 H160 L84 180 H61 Z" fill="#FFFFFF" fill-opacity=".08"/>',
@@ -213,8 +217,35 @@ def rog_ally() -> str:
     )
 
 
+def joy_cons() -> str:
+    """The two halves side by side, as they are held together."""
+    dark, cap, dish = "#26262B", "#4A4B52", "#5E6068"
+    left = "M112 62 H92 C70 62 58 76 58 98 V190 C58 212 70 226 92 226 H112 Z"
+    right = "M144 62 H164 C186 62 198 76 198 98 V190 C198 212 186 226 164 226 H144 Z"
+    lone = ((85, 146), (97, 158), (85, 170), (73, 158))
+    faces_at = (171, 104)
+    return svg(
+        path("M100 60 H116 V228 H100 Z M140 60 H156 V228 H140 Z", "#3A3B41"),
+        path(left, "#2FB4E0"),
+        path(right, "#F2564B"),
+        *stick((85, 104), 17, "#1F1F24", dark, cap, dish),
+        *(circle(at, 6.4, dark) for at in lone),
+        *faces(faces_at, 12, 6.6, "X A B Y", ("#E8E9EC",) * 4, dark),
+        *stick((171, 158), 17, "#1F1F24", dark, cap, dish),
+        '<path d="M96 74 h8 M152 74 h8 M156 70 v8" fill="none" stroke="#1F1F24" stroke-width="2.6"/>',
+        '<rect x="94" y="187" width="8" height="8" rx="1.6" fill="#26262B"/>',
+        circle((158, 191), 4.6, dark),
+    )
+
+
 def build() -> dict[str, str]:
-    return {"playstation": playstation(), "rog_ally": rog_ally(), "switch_pro": switch_pro(), "xbox": xbox()}
+    return {
+        "joy_cons": joy_cons(),
+        "playstation": playstation(),
+        "rog_ally": rog_ally(),
+        "switch_pro": switch_pro(),
+        "xbox": xbox(),
+    }
 
 
 def main() -> int:

@@ -3,6 +3,7 @@
   "description": "The front of the controllers players own, for lists that show which one is which",
   "authored_by": "tools/draw_controllers.py",
   "glyphs": [
+    "joy_cons",
     "playstation",
     "rog_ally",
     "switch_pro",
