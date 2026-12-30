@@ -37,8 +37,8 @@ class Pad:
     faces: dict[str, str]
     shoulders: dict[str, str]
     clicks: dict[str, str]
-    start: str
-    back: str
+    menu: str
+    view: str
     guide: str
 
 
@@ -78,8 +78,8 @@ def build(kind: Pad) -> dict[str, str]:
         out[name] = shoulder(name, text)
     for name, text in kind.clicks.items():
         out[name] = click(text)
-    out["start"] = out["menu"] = marked(kind.start)
-    out["back"] = out["view"] = marked(kind.back)
+    out["menu"] = marked(kind.menu)
+    out["view"] = marked(kind.view)
     out["guide"] = marked(kind.guide)
     return out
 

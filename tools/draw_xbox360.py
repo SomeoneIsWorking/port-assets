@@ -293,8 +293,8 @@ def build() -> dict[str, str]:
         out["face_" + letter] = face(letter)
     for name in ("lb", "rb", "lt", "rt"):
         out[name] = shoulder(name)
-    out["start"] = out["menu"] = menu()
-    out["back"] = out["view"] = view()
+    out["menu"] = menu()
+    out["view"] = view()
     out["guide"] = guide()
     out["stick"] = stick_cap("")
     out["stick_l"] = stick_cap("L")

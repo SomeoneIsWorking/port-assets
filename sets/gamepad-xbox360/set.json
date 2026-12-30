@@ -3,7 +3,6 @@
   "description": "Xbox 360 controller button glyphs, drawn for cells as small as 18x18",
   "authored_by": "tools/draw_xbox360.py",
   "glyphs": [
-    "back",
     "dpad",
     "dpad_down",
     "dpad_horizontal",
@@ -35,7 +34,6 @@
     "rs_up",
     "rs_vertical",
     "rt",
-    "start",
     "stick",
     "stick_l",
     "stick_press",

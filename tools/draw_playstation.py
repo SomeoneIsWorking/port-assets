@@ -103,8 +103,8 @@ def build() -> dict[str, str]:
     for side in CLICKS:
         out[side] = click(side)
     # Newer pads print other names on the same two buttons; here both names are one picture.
-    out["start"] = out["menu"] = small(LINES)
-    out["back"] = out["view"] = small(RAYS)
+    out["menu"] = small(LINES)
+    out["view"] = small(RAYS)
     out["guide"] = home()
     # What only these pads have: Create's name and mark on the older ones, and the touch pad's click.
     out["share"] = small(SHARE)

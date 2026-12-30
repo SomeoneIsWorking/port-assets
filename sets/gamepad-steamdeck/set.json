@@ -3,7 +3,6 @@
   "description": "Steam Deck button glyphs under gamepad-xbox360's names, drawn for cells as small as 18x18",
   "authored_by": "tools/draw_lettered_pads.py",
   "glyphs": [
-    "back",
     "dpad",
     "dpad_down",
     "dpad_horizontal",
@@ -35,7 +34,6 @@
     "rs_up",
     "rs_vertical",
     "rt",
-    "start",
     "stick",
     "stick_l",
     "stick_press",

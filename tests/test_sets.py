@@ -54,7 +54,7 @@ FAMILIES = {
          "dpad_vertical"],
         ["lb", "rb", "lt", "rt", "ls", "rs"],
         ["face_a", "face_b", "face_x", "face_y"],
-        ["start", "back", "guide", "touchpad"],
+        ["menu", "view", "guide", "touchpad"],
         ["ls_up", "ls_down", "ls_left", "ls_right", "ls_horizontal",
          "ls_vertical"],
         ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal",
@@ -65,7 +65,7 @@ FAMILIES = {
          "dpad_vertical"],
         ["lb", "rb", "lt", "rt"],
         ["face_a", "face_b", "face_x", "face_y"],
-        ["start", "back", "guide"],
+        ["menu", "view", "guide"],
         ["ls_up", "ls_down", "ls_left", "ls_right", "ls_horizontal",
          "ls_vertical"],
         ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal",
@@ -74,12 +74,12 @@ FAMILIES = {
     "gamepad-nintendo": [
         ["lb", "rb", "lt", "rt", "ls", "rs"],
         ["face_a", "face_b", "face_x", "face_y"],
-        ["start", "back", "guide"],
+        ["menu", "view", "guide"],
     ],
     "gamepad-steamdeck": [
         ["lb", "rb", "lt", "rt", "ls", "rs"],
         ["face_a", "face_b", "face_x", "face_y"],
-        ["start", "back", "guide"],
+        ["menu", "view", "guide"],
     ],
     "keyboard": [
         ["arrow_up", "arrow_down", "arrow_left", "arrow_right"],
