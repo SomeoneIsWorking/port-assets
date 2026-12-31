@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
   <defs>
-    <linearGradient id="gold" x1="0.15" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFF3A0"/><stop offset="0.5" stop-color="#F5BE2C"/><stop offset="1" stop-color="#B4690E"/></linearGradient>
-    <linearGradient id="gem" x1="0.15" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FF9A86"/><stop offset="0.5" stop-color="#E0301E"/><stop offset="1" stop-color="#7E0D0A"/></linearGradient>
+    <linearGradient id="gold" x1="15%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFF3A0"/><stop offset="50%" stop-color="#F5BE2C"/><stop offset="100%" stop-color="#B4690E"/></linearGradient>
+    <linearGradient id="gem" x1="15%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FF9A86"/><stop offset="50%" stop-color="#E0301E"/><stop offset="100%" stop-color="#7E0D0A"/></linearGradient>
   </defs>
   <g transform="rotate(0 36 36)"><path d="M36 26.5 21.5 5Q36 10.5 50.5 5Z" fill="url(#gold)" stroke="#1B1410" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
   <g transform="rotate(90 36 36)"><path d="M36 26.5 21.5 5Q36 10.5 50.5 5Z" fill="url(#gold)" stroke="#1B1410" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
