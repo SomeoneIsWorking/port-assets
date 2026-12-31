@@ -32,7 +32,7 @@ MIN_INK = 0.04         # fraction of the cell that must be opaque
 FONT_INDEPENDENT_SETS = {"kenney-keyboard", "kenney-nintendo", "kenney-playstation", "kenney-steamdeck", "kenney-xbox",
                          "zacksly-nintendo", "zacksly-playstation", "zacksly-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
                          "gamepad-steamdeck", "gamepad-xbox360", "stone-keyboard",
-                         "touch-controls"}
+                         "touch-controls", "touch-painted"}
 
 # Layers laid over a picture, which are never a cell of their own: they are
 # checked at the smallest width the picture is drawn at, for some ink each. So are

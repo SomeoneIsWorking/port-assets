@@ -1,0 +1,12 @@
+{
+  "name": "touch-painted",
+  "description": "Touch buttons' marks painted as an adventure game's item icons are, in colour",
+  "authored_by": "by hand",
+  "glyphs": [
+    "back",
+    "confirm",
+    "options",
+    "skip",
+    "target"
+  ]
+}

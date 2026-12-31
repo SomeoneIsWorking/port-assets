@@ -24,12 +24,13 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 | `sets/keyboard` | Key caps, the four arrow keys, the mouse's buttons and the mouse itself. The **label is not baked in** — the consumer composites the key that is actually bound, so a rebind changes the prompt with no new asset. Labels are lettered in the set's own typeface, `fonts/NotoSans-Bold-keys.ttf` (`port_assets.key_font()`, SIL OFL 1.1, reproduced by `tools/subset_key_font.py`), so a consumer that letters a key at runtime draws the same letters. Taken from zelda3d, which is why it is here rather than in that project. |
 | `sets/stone-keyboard` | A keyboard for typing a name, as grey stone keys in a ring of stone and gold: the key and its lit state's lettering, the wide keys, the page tab, Cancel and OK, the panel, its corners and the plate the name stands on. The letters are not baked in: the consumer composites them. `tools/draw_stone_keyboard.py`. |
 | `sets/touch-controls` | Circular direction buttons and font-independent action silhouettes: attack, smash, interact, jump, roll, powers, pause, four ability marks, and what an adventure game's prompts name on a touch screen: sword, shield, target, view, map, bag, stick, tap, confirm, back, skip, options. |
+| `sets/touch-painted` | Touch buttons' marks painted as an adventure game's item icons are, in colour with light, shade and a dark outline, for a layer that also shows the game's own icons: target, options, confirm, back, skip. Drawn by hand as SVG for this set (MIT, as the rest); no game's picture was used. |
 
 ## Using it from a project
 
 ```python
 import port_assets
-port_assets.sets()                             # ['console-frames', 'controllers', 'devices', 'gamepad-flat', 'gamepad-nintendo', 'gamepad-picture', 'gamepad-playstation', 'gamepad-steamdeck', 'gamepad-xbox360', 'hud', 'kenney-keyboard', 'kenney-nintendo', 'kenney-playstation', 'kenney-steamdeck', 'kenney-xbox', 'keyboard', 'stone-keyboard', 'touch-controls', 'zacksly-nintendo', 'zacksly-playstation', 'zacksly-xbox']
+port_assets.sets()                             # ['console-frames', 'controllers', 'devices', 'gamepad-flat', 'gamepad-nintendo', 'gamepad-picture', 'gamepad-playstation', 'gamepad-steamdeck', 'gamepad-xbox360', 'hud', 'kenney-keyboard', 'kenney-nintendo', 'kenney-playstation', 'kenney-steamdeck', 'kenney-xbox', 'keyboard', 'stone-keyboard', 'touch-controls', 'touch-painted', 'zacksly-nintendo', 'zacksly-playstation', 'zacksly-xbox']
 port_assets.names('gamepad-xbox360')           # every glyph, checked against the files
 port_assets.path('gamepad-xbox360', 'dpad_up') # -> .../dpad_up.svg
 port_assets.path('devices', 'keyboard')         # generic device indicator
