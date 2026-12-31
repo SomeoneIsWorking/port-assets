@@ -29,7 +29,8 @@ import port_assets                                              # noqa: E402
 
 SMALLEST = 18          # xmen2's font-atlas cell; the tightest consumer so far
 MIN_INK = 0.04         # fraction of the cell that must be opaque
-FONT_INDEPENDENT_SETS = {"kenney-keyboard", "kenney-nintendo", "kenney-playstation", "kenney-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
+FONT_INDEPENDENT_SETS = {"kenney-keyboard", "kenney-nintendo", "kenney-playstation", "kenney-steamdeck", "kenney-xbox",
+                         "zacksly-nintendo", "zacksly-playstation", "zacksly-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
                          "gamepad-steamdeck", "gamepad-xbox360", "stone-keyboard",
                          "touch-controls"}
 
@@ -104,6 +105,25 @@ FAMILIES = {
         ["face_a", "face_b", "face_x", "face_y"],
         ["menu", "view"],
     ],
+    "kenney-steamdeck": [
+        ["dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
+         "dpad_vertical"],
+        ["lb", "rb", "lt", "rt", "ls", "rs"],
+        ["face_a", "face_b", "face_x", "face_y"],
+        ["menu", "view", "guide"],
+    ],
+    "kenney-keyboard": [
+        ["mouse", "mouse_left", "mouse_middle", "mouse_right", "mouse_wheel", "mouse_wheel_up", "mouse_wheel_down",
+         "mouse_back", "mouse_forward"],
+    ],
+    **{f"zacksly-{make}": [
+        ["dpad", "dpad_up", "dpad_down", "dpad_left", "dpad_right"],
+        ["lb", "rb", "lt", "rt", "ls", "rs"],
+        ["face_a", "face_b", "face_x", "face_y"],
+        ["menu", "view", "guide"],
+        ["ls_up", "ls_down", "ls_left", "ls_right", "ls_horizontal", "ls_vertical"],
+        ["rs_up", "rs_down", "rs_left", "rs_right", "rs_horizontal", "rs_vertical"],
+    ] for make in ("xbox", "playstation", "nintendo")},
     "keyboard": [
         ["arrow_up", "arrow_down", "arrow_left", "arrow_right"],
         ["mouse_left", "mouse_middle", "mouse_right"],

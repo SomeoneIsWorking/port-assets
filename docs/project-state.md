@@ -18,7 +18,8 @@ None. The current shared glyph families are verified.
 | S002 | A complete Xbox 360-style controller prompt family covers buttons, triggers, sticks, and directions | verified | — | G001 |
 | S003 | Label-neutral keyboard keycaps can display the consumer's actual binding | verified | — | G001 |
 | S004 | Authored touch-direction controls provide distinct up, down, left, and right prompts | verified | — | G001 |
-| S007 | Kenney's Input Prompts (CC0) are there for Xbox, PlayStation, Nintendo Switch, keyboard and mouse, under the other sets' names | verified | — | G001 |
+| S007 | Kenney's Input Prompts (CC0) are there for Xbox, PlayStation, Nintendo Switch, Steam Deck, keyboard and mouse, under the other sets' names | verified | — | G001 |
+| S008 | A second pack drawn by a person is there as a further choice: Zacksly's Button Icons and Controls (CC BY 3.0) for Xbox, PlayStation and Nintendo Switch | partial | — | G001 |
 | S005 | Manifests and authoring checks prevent missing, stale, or indistinguishable glyphs, with target-background review required for legibility | verified | S001, S002, S003, S004 | G001 |
 | S006 | Asset authoring and target-size raster checks run in hosted verification | partial | S005 | G001 |
 
@@ -50,6 +51,16 @@ Evidence: the touch-control set has four direction-specific SVGs and ten font-in
 silhouettes. `draw_touch_controls.py --check` reproduces all fourteen. Raster checks at 18px reject
 empty marks and identical direction, action, or ability family members. X-Men 2 consumes the action
 silhouettes with its own labels and button chrome; the shared set contains no game branding.
+
+### S008 — A second pack
+
+Evidence: the three `zacksly-*` sets pass the set checks and read on dark and light in the contact sheet.
+
+Gap: the pack has no Steam Deck and no keyboard, and no d-pad lit along one axis.
+
+Packs looked at on 2026-12-31 and not taken: Xelu's Free Keyboard and Controllers Prompts (CC0, but PNG and Flash source only);
+Kittehface's controller prompts by Jeremy Statz (CC0, but the letters in its SVG and EPS are small bitmaps); PromptFont
+(OFL, a font and no SVG).
 
 ### S005 — Verification tooling
 
