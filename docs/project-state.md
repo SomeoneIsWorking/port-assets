@@ -18,6 +18,7 @@ None. The current shared glyph families are verified.
 | S002 | A complete Xbox 360-style controller prompt family covers buttons, triggers, sticks, and directions | verified | — | G001 |
 | S003 | Label-neutral keyboard keycaps can display the consumer's actual binding | verified | — | G001 |
 | S004 | Authored touch-direction controls provide distinct up, down, left, and right prompts | verified | — | G001 |
+| S007 | Kenney's Input Prompts (CC0) are there for Xbox, PlayStation and keyboard, under the other sets' names | verified | — | G001 |
 | S005 | Manifests and authoring checks prevent missing, stale, or indistinguishable glyphs, with target-background review required for legibility | verified | S001, S002, S003, S004 | G001 |
 | S006 | Asset authoring and target-size raster checks run in hosted verification | partial | S005 | G001 |
 
