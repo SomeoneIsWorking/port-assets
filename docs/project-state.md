@@ -79,3 +79,5 @@ Platform applicability: Windows and macOS have no asset-specific runtime, compil
 boundary; the SVG and Python behavior is host-independent and is covered by the Linux raster job.
 Android is inapplicable because this repository ships no Android runtime or package; consuming ports
 own their Android integration and use these same source SVGs.
+
+The Kenney Xbox and PlayStation sets also carry the plain stick (`stick`, `stick_press`, `stick_vertical`), as his Nintendo and Steam Deck ones do.

@@ -34,10 +34,10 @@ def faces(make: str, marks: tuple[str, str, str, str]) -> dict[str, str]:
 
 
 CONTENTS = {
-    "kenney-xbox": ("Xbox controller", pad("xbox") | faces("xbox", ("a", "b", "x", "y")) | {
+    "kenney-xbox": ("Xbox controller", pad("xbox") | UNLETTERED_STICK | faces("xbox", ("a", "b", "x", "y")) | {
         "lb": "xbox_lb", "rb": "xbox_rb", "lt": "xbox_lt", "rt": "xbox_rt", "menu": "xbox_button_menu", "view": "xbox_button_view",
         "share": "xbox_button_share", "guide": "xbox_guide"}),
-    "kenney-playstation": ("PlayStation controller", pad("playstation") | faces("playstation", ("cross", "circle", "square", "triangle")) | {
+    "kenney-playstation": ("PlayStation controller", pad("playstation") | UNLETTERED_STICK | faces("playstation", ("cross", "circle", "square", "triangle")) | {
         "lb": "playstation_trigger_l1", "rb": "playstation_trigger_r1", "lt": "playstation_trigger_l2", "rt": "playstation_trigger_r2",
         "menu": "playstation5_button_options", "view": "playstation5_button_create", "touchpad": "playstation5_touchpad"}),
     # By where a button sits, as the other sets: face_a is the bottom one, B on these controllers.

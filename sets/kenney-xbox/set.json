@@ -37,8 +37,11 @@
     "rs_vertical",
     "rt",
     "share",
+    "stick",
     "stick_l",
+    "stick_press",
     "stick_r",
+    "stick_vertical",
     "view"
   ]
 }

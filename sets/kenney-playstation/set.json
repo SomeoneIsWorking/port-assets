@@ -35,8 +35,11 @@
     "rs_up",
     "rs_vertical",
     "rt",
+    "stick",
     "stick_l",
+    "stick_press",
     "stick_r",
+    "stick_vertical",
     "touchpad",
     "view"
   ]
