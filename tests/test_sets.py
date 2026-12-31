@@ -29,7 +29,7 @@ import port_assets                                              # noqa: E402
 
 SMALLEST = 18          # xmen2's font-atlas cell; the tightest consumer so far
 MIN_INK = 0.04         # fraction of the cell that must be opaque
-FONT_INDEPENDENT_SETS = {"kenney-keyboard", "kenney-playstation", "kenney-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
+FONT_INDEPENDENT_SETS = {"kenney-keyboard", "kenney-nintendo", "kenney-playstation", "kenney-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
                          "gamepad-steamdeck", "gamepad-xbox360", "stone-keyboard",
                          "touch-controls"}
 
@@ -91,6 +91,13 @@ FAMILIES = {
         ["menu", "view"],
     ],
     "kenney-playstation": [
+        ["dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
+         "dpad_vertical"],
+        ["lb", "rb", "lt", "rt", "ls", "rs"],
+        ["face_a", "face_b", "face_x", "face_y"],
+        ["menu", "view"],
+    ],
+    "kenney-nintendo": [
         ["dpad_up", "dpad_down", "dpad_left", "dpad_right", "dpad_horizontal",
          "dpad_vertical"],
         ["lb", "rb", "lt", "rt", "ls", "rs"],
