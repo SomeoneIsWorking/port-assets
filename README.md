@@ -111,7 +111,7 @@ eyeballed against them. `--check` is the ratchet that keeps the two in step.
 
 MIT — see `LICENSE` — except the sets by other authors, each with its own `LICENSE.txt`: `sets/kenney-*` (Kenney, CC0) and
 `sets/zacksly-*` (Zacksly, CC BY 3.0, credit required). **Every other glyph here is drawn from scratch**, except the Xbox, PlayStation and Switch Pro
-controllers of `sets/controllers`, made from the MIT-licensed drawings in `tools/controllers` (its `LICENSE`), in
+controllers of `sets/controllers`, `sets/gamepad-picture-playstation` and `sets/gamepad-picture-nintendo`, made from the MIT-licensed drawings in `tools/controllers` (its `LICENSE`), in
 `tools/draw_*.py`, and no console manufacturer's art is copied, traced or
 shipped. That is deliberate and it is the reason the sets exist: the obvious
 source for button prompts is a console build's own font atlas, and using one
