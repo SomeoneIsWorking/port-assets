@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+  <defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="0.45" stop-color="#FFB21E"/><stop offset="1" stop-color="#F07A00"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="behind"><path clip-rule="evenodd" d="M-400 -400H1600V1400H-400ZM153 57C218 34 300 40 400 39C500 40 582 34 647 57C696 75 720 128 738 220C754 301 776 414 780 458C785 512 763 543 723 552C681 560 658 529 631 480L597 421Q586 405 566 405H234Q214 405 203 421L169 480C142 529 119 560 77 552C37 543 15 512 20 458C24 414 46 301 62 220C80 128 104 75 153 57Z"/></clipPath>
+    <clipPath id="above"><path clip-rule="evenodd" d="M-400 -400H1600V1400H-400ZM105 94C114 49 155 23 231 22L275 46L198 98Z"/></clipPath>
+  </defs>
+  <g filter="url(#glow)"><g transform="translate(12 21.3) scale(0.72)"><g fill="#FFB21E" stroke="#FFB21E" stroke-width="12.5" stroke-linejoin="round" opacity="0.95"><circle cx="301" cy="117" r="17"/></g></g></g><g transform="translate(12 21.3) scale(0.72)"><g fill="url(#lit)" stroke="#101114" stroke-width="2.77778" stroke-linejoin="round"><circle cx="301" cy="117" r="17"/></g><path d="M292 115H310V120H292Z" fill="#15161A"/></g>
+</svg>

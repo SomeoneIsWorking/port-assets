@@ -15,6 +15,7 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 | `sets/devices` | Generic keyboard and gamepad silhouettes for device indicators and mapping-column headers. A menu that shows the pad itself in colour takes `controllers/xbox`; `gamepad_front` is one seen level, in flat greys with thin lines, for a help page that points at its buttons (128 pixels and up), and `gamepad_flat` its white silhouette. |
 | `sets/gamepad-flat` | Xbox buttons as one white shape with the mark cut out: face buttons, bumpers, triggers, Menu, View, the d-pad with its lit directions, and the sticks (to push, to click, each direction and each axis). For a game that tints its own prompts. |
 | `sets/gamepad-picture` | A shaded controller from the front, for a page that shows which button does what (240 pixels wide and up): `gamepad` is the whole pad, and each other file is one button, trigger or direction lit, on the same viewBox, to lay over it. |
+| `sets/gamepad-picture-playstation`, `sets/gamepad-picture-nintendo`, `sets/gamepad-picture-steamdeck` | The same as the PlayStation controller, the Switch Pro Controller and the Steam Deck, under the same names by where a button sits and on the same viewBox. `tools/draw_gamepad_pictures.py`. |
 | `sets/gamepad-playstation` | PlayStation controller glyphs under the Xbox set's names, so a consumer changes only the set: the four shapes in their colours, L1, R1, L2, R2, L3, R3, Options (`menu`), Create (`view`), the touchpad, and that set's d-pad and sticks. `tools/draw_playstation.py`. |
 | `sets/gamepad-nintendo`, `sets/gamepad-steamdeck` | Nintendo Switch and Steam Deck glyphs under the Xbox set's names, by where a button sits: white letters on dark buttons, L, R, ZL, ZR, + (`menu`) and - (`view`) on the one, L1, R1, L2, R2, Menu and View on the other, and that set's d-pad and sticks. `tools/draw_lettered_pads.py`. |
 | `sets/gamepad-xbox360` | Xbox 360 controller glyphs — face buttons, bumpers, triggers, d-pad (neutral, **one per direction** and one per axis), sticks (click, each direction and each axis; the cap to push with or without its letter), Guide, Menu and View (the older pads' Start and Back). |
@@ -30,7 +31,7 @@ once in a 72-unit box and checked at the smallest size anything ships them at.
 
 ```python
 import port_assets
-port_assets.sets()                             # ['console-frames', 'controllers', 'devices', 'gamepad-flat', 'gamepad-nintendo', 'gamepad-picture', 'gamepad-playstation', 'gamepad-steamdeck', 'gamepad-xbox360', 'hud', 'kenney-keyboard', 'kenney-nintendo', 'kenney-playstation', 'kenney-steamdeck', 'kenney-xbox', 'keyboard', 'stone-keyboard', 'touch-controls', 'touch-painted', 'zacksly-nintendo', 'zacksly-playstation', 'zacksly-xbox']
+port_assets.sets()                             # ['console-frames', 'controllers', 'devices', 'gamepad-flat', 'gamepad-nintendo', 'gamepad-picture', 'gamepad-picture-nintendo', 'gamepad-picture-playstation', 'gamepad-picture-steamdeck', 'gamepad-playstation', 'gamepad-steamdeck', 'gamepad-xbox360', 'hud', 'kenney-keyboard', 'kenney-nintendo', 'kenney-playstation', 'kenney-steamdeck', 'kenney-xbox', 'keyboard', 'stone-keyboard', 'touch-controls', 'touch-painted', 'zacksly-nintendo', 'zacksly-playstation', 'zacksly-xbox']
 port_assets.names('gamepad-xbox360')           # every glyph, checked against the files
 port_assets.path('gamepad-xbox360', 'dpad_up') # -> .../dpad_up.svg
 port_assets.path('devices', 'keyboard')         # generic device indicator
@@ -95,6 +96,7 @@ python3 tools/draw_playstation.py --check         # so do the PlayStation ones
 python3 tools/draw_lettered_pads.py --check       # and the Nintendo and Steam Deck ones
 python3 tools/draw_flat_prompts.py --check         # and the one-colour ones
 python3 tools/draw_controllers.py --check          # the controllers do too
+python3 tools/draw_gamepad_pictures.py --check     # and the controllers with their lit buttons
 python3 tools/draw_devices.py --check              # the device silhouettes do too
 python3 tools/draw_touch_controls.py --check       # touch direction buttons stay consistent
 ```

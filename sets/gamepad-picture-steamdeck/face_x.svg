@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+  <defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="0.45" stop-color="#FFB21E"/><stop offset="1" stop-color="#F07A00"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="behind"><path clip-rule="evenodd" d="M-400 -400H1600V1400H-400ZM28 92 H228 C241 92 249 99 251 110 C253.5 126 254 150 252.5 168 C251.5 186 243 197 230 198 C221 198.6 214 195 206 194 H50 C42 195 35 198.6 26 198 C13 197 4.5 186 3.5 168 C2 150 2.5 126 5 110 C7 99 15 92 28 92 Z"/></clipPath>
+    <clipPath id="above"><path clip-rule="evenodd" d="M-400 -400H1600V1400H-400ZM10 103 C12 91 20 85.5 33 85 H55 L59 95 H24 Z"/></clipPath>
+  </defs>
+  <g filter="url(#glow)"><g transform="translate(12 -93.5) scale(2.25)"><g fill="#FFB21E" stroke="#FFB21E" stroke-width="4" stroke-linejoin="round" opacity="0.95"><circle cx="227.8" cy="117" r="4.6"/></g></g></g><g transform="translate(12 -93.5) scale(2.25)"><g fill="#F4F5F7" stroke="#FFFFFF" stroke-width="0.888889"><circle cx="227.8" cy="117" r="4.6"/></g><path transform="translate(227.8 117) scale(0.605263)" d="M-3 -4 L3 4 M3 -4 L-3 4" fill="none" stroke="#15161A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

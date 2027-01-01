@@ -30,14 +30,16 @@ import port_assets                                              # noqa: E402
 SMALLEST = 18          # xmen2's font-atlas cell; the tightest consumer so far
 MIN_INK = 0.04         # fraction of the cell that must be opaque
 FONT_INDEPENDENT_SETS = {"kenney-keyboard", "kenney-nintendo", "kenney-playstation", "kenney-steamdeck", "kenney-xbox",
-                         "zacksly-nintendo", "zacksly-playstation", "zacksly-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-playstation",
+                         "zacksly-nintendo", "zacksly-playstation", "zacksly-xbox", "gamepad-flat", "gamepad-nintendo", "gamepad-picture", "gamepad-picture-nintendo",
+                         "gamepad-picture-playstation", "gamepad-picture-steamdeck", "gamepad-playstation",
                          "gamepad-steamdeck", "gamepad-xbox360", "stone-keyboard",
                          "touch-controls", "touch-painted"}
 
 # Layers laid over a picture, which are never a cell of their own: they are
 # checked at the smallest width the picture is drawn at, for some ink each. So are
 # a keyboard's pieces, some of them far wider than tall.
-LAYER_SETS = {"gamepad-picture": 240, "stone-keyboard": 60}
+LAYER_SETS = {"gamepad-picture": 240, "gamepad-picture-nintendo": 240, "gamepad-picture-playstation": 240,
+              "gamepad-picture-steamdeck": 240, "stone-keyboard": 60}
 MIN_LAYER_INK = 0.002
 
 # Sets of glyphs that a player must be able to TELL APART. Membership is
@@ -128,13 +130,14 @@ FAMILIES = {
         ["arrow_up", "arrow_down", "arrow_left", "arrow_right"],
         ["mouse_left", "mouse_middle", "mouse_right"],
     ],
-    "gamepad-picture": [
+    **{name: [
         ["dpad_up", "dpad_down", "dpad_left", "dpad_right"],
         ["ls", "ls_up", "ls_down", "ls_left", "ls_right"],
         ["rs", "rs_up", "rs_down", "rs_left", "rs_right"],
         ["lb", "rb", "lt", "rt", "face_a", "face_b", "face_x", "face_y",
          "back", "start"],
-    ],
+    ] for name in ("gamepad-picture", "gamepad-picture-nintendo", "gamepad-picture-playstation",
+                   "gamepad-picture-steamdeck")},
     "touch-controls": [
         ["direction_up", "direction_down", "direction_left", "direction_right"],
         ["attack", "smash", "use", "jump", "roll", "powers", "pause"],
